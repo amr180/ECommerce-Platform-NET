@@ -26,6 +26,7 @@ namespace ECommerce_Platform_NET
 
             app.MapStaticAssets();
             app.MapControllerRoute(
+                //the defualt page 
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();

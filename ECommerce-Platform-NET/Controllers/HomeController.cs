@@ -1,4 +1,3 @@
-using ECommerce_Platform_NET.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -8,7 +7,8 @@ namespace ECommerce_Platform_NET.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            //لو مكتبتش عنوان الصفحة هيروح اتوماتيك لاسم لعنوان الاننترفيس
+            return View("Privacy");
         }
 
         public IActionResult Privacy()
@@ -16,10 +16,5 @@ namespace ECommerce_Platform_NET.Controllers
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
     }
 }
