@@ -1,0 +1,43 @@
+<div class="w-full pb-space-xl">
+  <app-settings-header [status]="status.value()" [dirty]="dirty()" [saving]="saving()" (revert)="revert()" (save)="save()" />
+
+  @if (overview.error(); as err) {
+    <div class="mb-space-md"><app-error-state [error]="err" (retry)="overview.reload()" /></div>
+  }
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+    <app-settings-kpis [overview]="overview.value()" />
+  </div>
+
+  <app-settings-tabs [active]="tab()" (select)="setTab($event)" />
+
+  <div class="relative w-full">
+    @switch (tab()) {
+      @case ('payments') {
+        @if (payments.error(); as err) { <app-error-state [error]="err" (retry)="payments.reload()" /> }
+        @else if (payments.value(); as d) { <app-payments-panel [data]="d" [draft]="draft()" (patch)="apply($event)" /> }
+        @else { <app-skeleton height="24rem" /> }
+      }
+      @case ('shipping') {
+        @if (shipping.error(); as err) { <app-error-state [error]="err" (retry)="shipping.reload()" /> }
+        @else if (shipping.value(); as d) { <app-shipping-panel [data]="d" [draft]="draft()" (patch)="apply($event)" /> }
+        @else { <app-skeleton height="24rem" /> }
+      }
+      @case ('taxes') {
+        @if (taxes.error(); as err) { <app-error-state [error]="err" (retry)="taxes.reload()" /> }
+        @else if (taxes.value(); as d) { <app-taxes-panel [data]="d" [draft]="draft()" (patch)="apply($event)" (addNexus)="addNexus()" /> }
+        @else { <app-skeleton height="24rem" /> }
+      }
+      @case ('team') {
+        @if (team.error(); as err) { <app-error-state [error]="err" (retry)="team.reload()" /> }
+        @else if (team.hasValue()) { <app-team-panel [members]="team.value()" (invite)="invite()" /> }
+        @else { <app-skeleton height="16rem" /> }
+      }
+      @case ('developer') {
+        @if (developer.error(); as err) { <app-error-state [error]="err" (retry)="developer.reload()" /> }
+        @else if (developer.value(); as d) { <app-developer-panel [data]="d" (addWebhook)="addWebhook()" (revoke)="revoke($event)" /> }
+        @else { <app-skeleton height="24rem" /> }
+      }
+    }
+  </div>
+</div>

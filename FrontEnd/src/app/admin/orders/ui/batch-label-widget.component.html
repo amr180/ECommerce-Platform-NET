@@ -1,0 +1,78 @@
+<aside
+  class="fixed bottom-4 right-6 w-96 max-w-[calc(100vw-2rem)] bg-surface-container-lowest rounded-xl shadow-2xl p-space-md z-40 transform transition-all duration-300 opacity-95 hover:opacity-100"
+  id="batch-widget"
+>
+  <div class="flex items-center justify-between pb-space-xs mb-space-xs">
+    <div class="flex items-center gap-2">
+      <div class="w-2.5 h-2.5 rounded-full bg-secondary-fixed animate-pulse"></div>
+      <span class="font-title-md text-title-md font-semibold text-on-surface">Batch Label Dispatcher</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button
+        (click)="collapsed.set(!collapsed())"
+        class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+        title="Minimize"
+        type="button"
+      >
+        <span class="material-symbols-outlined text-[16px]"> {{ collapsed() ? 'expand_less' : 'expand_more' }} </span>
+      </button>
+    </div>
+  </div>
+  @if (!collapsed()) {
+    <div class="flex flex-col gap-space-sm pt-space-xs">
+      <div class="flex items-center justify-between text-body-sm">
+        <span class="text-on-surface-variant">Queued for printing:</span>
+        <span class="font-label-code text-[12px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">{{
+          queue().length + (queue().length === 1 ? ' Order' : ' Orders')
+        }}</span>
+      </div>
+      <div class="flex flex-col gap-1 max-h-28 overflow-y-auto pr-1">
+        @for (item of queue(); track item.orderId) {
+          <div
+            (click)="remove.emit(item.orderId)"
+            class="flex items-center justify-between py-1 px-2 rounded bg-surface-container-low text-body-sm font-label-code text-[11px]"
+          >
+            <span class="font-semibold text-primary">{{ '#' + item.orderNumber }}</span>
+            <span class="text-on-surface-variant">{{ item.carrierLabel + ' · ' + item.weightLabel }}</span>
+            <span class="material-symbols-outlined text-[14px] text-secondary">check</span>
+          </div>
+        }
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-1">
+        <div>
+          <label class="block font-label-code text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">Thermal Format</label>
+          <select
+            (change)="formatChange.emit($any($event.target).value)"
+            class="w-full bg-surface-container-low text-on-surface font-body-sm py-1.5 px-2 rounded-lg outline-none cursor-pointer"
+          >
+            @for (opt of options()?.formats ?? []; track opt.code) {
+              <option [selected]="opt.code === formatCode()" [value]="opt.code">{{ opt.label }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label class="block font-label-code text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">Station Route</label>
+          <select
+            (change)="stationChange.emit($any($event.target).value)"
+            class="w-full bg-surface-container-low text-on-surface font-body-sm py-1.5 px-2 rounded-lg outline-none cursor-pointer"
+          >
+            @for (opt of options()?.stations ?? []; track opt.code) {
+              <option [selected]="opt.code === stationCode()" [value]="opt.code">{{ opt.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-xs mt-space-xs">
+        <button
+          (click)="print.emit()"
+          [disabled]="busy() || queue().length === 0"
+          class="flex-1 py-2 px-3 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-body-md text-body-md font-semibold flex items-center justify-center gap-2 transition-all shadow-md disabled:opacity-50"
+          type="button"
+        >
+          <span class="material-symbols-outlined text-[18px]">print</span>
+          <span> {{ busy() ? 'Generating…' : 'Generate & Print Batch' }} </span>
+        </button>
+      </div>
+    </div>
+  }
+</aside>

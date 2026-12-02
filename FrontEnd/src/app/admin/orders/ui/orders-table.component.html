@@ -1,0 +1,199 @@
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+  @if (selected().size > 0) {
+    <div
+      class="bg-inverse-surface text-inverse-on-surface px-space-md py-space-xs flex items-center justify-between transition-all"
+      id="bulk-selection-bar"
+    >
+      <div class="flex items-center gap-space-sm font-label-code text-label-code">
+        <span class="flex h-2 w-2 rounded-full bg-secondary-fixed"></span>
+        <span> {{ selected().size + (selected().size === 1 ? ' order selected' : ' orders selected') }} </span>
+      </div>
+      <div class="flex items-center gap-space-xs">
+        <button
+          (click)="queueSelected.emit()"
+          class="px-2.5 py-1 rounded bg-inverse-primary text-on-primary-fixed font-body-sm font-medium hover:bg-surface-container-lowest hover:text-on-surface transition-colors"
+        >
+          Add to Queue
+        </button>
+        <button
+          (click)="clearSelection.emit()"
+          class="px-2.5 py-1 rounded hover:bg-primary-container text-inverse-on-surface font-body-sm transition-colors"
+        >
+          Deselect All
+        </button>
+      </div>
+    </div>
+  }
+  @if (orders().length) {
+    <div class="overflow-x-auto w-full">
+      <table class="w-full text-left border-collapse min-w-[1240px]">
+        <thead>
+          <tr class="bg-surface-container-low text-on-surface-variant font-label-code text-[11px] uppercase tracking-wider select-none">
+            <th class="py-3 px-3 w-10 text-center">
+              <input
+                (change)="toggleAll.emit($any($event.target).checked)"
+                [checked]="allSelected()"
+                aria-label="Select all orders"
+                class="rounded w-4 h-4 text-primary focus:ring-0 cursor-pointer"
+                type="checkbox"
+              />
+            </th>
+            <th class="py-3 px-3 font-semibold">Order ID</th>
+            <th class="py-3 px-3 font-semibold">Date & Time</th>
+            <th class="py-3 px-3 font-semibold">Customer</th>
+            <th class="py-3 px-3 font-semibold">Fulfillment Status</th>
+            <th class="py-3 px-3 font-semibold">Payment / Risk</th>
+            <th class="py-3 px-3 font-semibold">Items</th>
+            <th class="py-3 px-3 font-semibold">Destination</th>
+            <th class="py-3 px-3 font-semibold">Carrier / Method</th>
+            <th class="py-3 px-3 text-right font-semibold">Total</th>
+            <th class="py-3 px-3 text-center w-12 font-semibold">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-surface-container-low font-body-md text-body-md text-on-surface">
+          @for (o of orders(); track o.id) {
+            <tr
+              [class]="
+                o.status === 'on_hold'
+                  ? 'hover:bg-surface-container-low/60 transition-colors bg-error-container/10'
+                  : 'hover:bg-surface-container-low/60 transition-colors'
+              "
+            >
+              <td class="py-2.5 px-3 text-center">
+                <input
+                  (change)="toggle.emit(o.id)"
+                  [attr.aria-label]="'Select order ' + o.number"
+                  [checked]="selected().has(o.id)"
+                  class="order-checkbox rounded w-4 h-4 text-primary focus:ring-0 cursor-pointer"
+                  type="checkbox"
+                />
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-tabular-data text-[13px] font-semibold text-primary">{{ '#' + o.number }}</span>
+                  @if (o.priority === 'express' || o.risk?.level === 'high') {
+                    <span
+                      [class]="o.risk?.level === 'high' ? 'text-error' : 'text-secondary'"
+                      [title]="o.risk?.level === 'high' ? 'Flagged high risk' : 'Priority express'"
+                      class="material-symbols-outlined text-[14px]"
+                    >
+                      {{ o.risk?.level === 'high' ? 'gpp_maybe' : 'bolt' }}
+                    </span>
+                  }
+                </div>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="font-tabular-data text-body-sm text-on-surface">{{ time(o.placedAt) }}</span>
+                <span class="block font-label-code text-[10px] text-on-surface-variant">{{ dayLabel(o.placedAt) }}</span>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <div class="flex items-center gap-2">
+                  <app-avatar [name]="o.customer.name" [src]="o.customer.avatarUrl" class="w-6 h-6"></app-avatar>
+                  <div>
+                    <div class="font-medium text-body-md leading-tight">{{ o.customer.name }}</div>
+                    <div class="font-body-sm text-[11px] text-on-surface-variant leading-none">{{ o.customer.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <app-badge [tone]="tone(o.status)"
+                  ><span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span> {{ o.statusLabel }}</app-badge
+                >
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <div class="flex items-center gap-1.5">
+                  <span
+                    class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-code text-[10px] uppercase font-semibold"
+                    >{{ o.payment.gatewayLabel + ' ' + o.payment.statusLabel }}</span
+                  >
+                  @if (o.risk) {
+                    <span
+                      [class]="o.risk?.level === 'low' ? 'text-secondary' : 'text-error'"
+                      [title]="o.risk?.label ?? ''"
+                      class="inline-flex items-center font-label-code text-[10px]"
+                    >
+                      <span class="material-symbols-outlined text-[13px]">
+                        {{ o.risk?.level === 'low' ? 'verified_user' : 'gpp_maybe' }}
+                      </span>
+                      {{ o.risk?.label }}{{ o.risk?.score ? ' · ' + o.risk?.score + '/100' : '' }}
+                    </span>
+                  }
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  @for (line of o.items.slice(0, 2); track line.productId) {
+                    <div class="relative w-7 h-7 rounded bg-surface-container-low shrink-0 overflow-hidden">
+                      <img [alt]="line.name" [appImg]="line.imageUrl" class="w-full h-full object-cover" />
+                      <span
+                        class="absolute bottom-0 right-0 bg-primary/80 text-on-primary font-tabular-data text-[9px] px-1 rounded-tl leading-none"
+                        >{{ '×' + line.quantity }}</span
+                      >
+                    </div>
+                  }
+                  @if (o.items.length > 2) {
+                    <span class="font-tabular-data text-body-sm text-on-surface-variant font-medium">
+                      {{ '+' + (o.items.length - 2) }}
+                    </span>
+                  }
+                </div>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="font-body-md text-on-surface font-medium">{{ o.destination.city }}</span>
+                <span class="block font-label-code text-[10px] text-on-surface-variant uppercase">{{
+                  o.destination.countryName + ' (' + o.destination.countryCode + ')'
+                }}</span>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <div class="flex items-center gap-1 text-on-surface font-medium text-body-sm">
+                  <span class="material-symbols-outlined text-[16px] text-outline"> {{ o.carrier.icon }} </span>
+                  <span>{{ o.carrier.name }}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                <span class="font-tabular-data font-semibold text-on-surface">{{ o.total | money }}</span>
+              </td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap relative">
+                <button
+                  (click)="openMenu.set(openMenu() === o.id ? null : o.id)"
+                  aria-label="Row actions"
+                  class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                </button>
+                @if (openMenu() === o.id) {
+                  <div class="absolute right-4 top-8 w-44 bg-surface-container-lowest rounded-lg shadow-xl py-1 z-30 text-left">
+                    @for (a of actions(o); track a.code) {
+                      <button
+                        (click)="run(o, a.code)"
+                        [class]="a.danger ? 'text-error' : ''"
+                        class="w-full text-left px-3 py-1.5 text-body-sm hover:bg-surface-container-low flex items-center gap-2"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"> {{ a.icon }} </span>{{ a.label }}
+                      </button>
+                    }
+                  </div>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <app-empty-state icon="inbox" title="No orders match these filters" hint="Try another status or clear the search." />
+  }
+  <div
+    class="p-space-sm bg-surface-container-low/50 flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm text-on-surface-variant"
+  >
+    <div class="flex items-center gap-space-sm font-label-code text-[11px]">
+      <span
+        >Showing <strong class="text-on-surface">{{ rangeLabel() }}</strong> of {{ total() | num }} orders</span
+      >
+      <span class="text-outline-variant">|</span>
+      <span>Auto-refresh active (30s)</span>
+    </div>
+    <app-paginator (pageChange)="pageChange.emit($event)" [page]="page()" [pageSize]="pageSize()" [total]="total()"></app-paginator>
+  </div>
+</div>

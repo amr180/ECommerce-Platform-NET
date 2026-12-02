@@ -1,0 +1,54 @@
+<div class="xl:col-span-8 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md">
+    <div>
+      <div class="flex items-center gap-2">
+        <h2 class="font-title-md text-title-md text-on-surface">{{ series()?.title ?? 'Revenue Velocity & Margins' }}</h2>
+        <span class="bg-surface-container px-2 py-0.5 rounded font-label-code text-[11px] text-on-surface-variant"
+          >Real-Time Aggregation</span
+        >
+      </div>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">{{ series()?.subtitle }}</p>
+    </div>
+    <div class="inline-flex p-0.5 bg-surface-container-low rounded-lg self-start sm:self-auto">
+      @for (r of ranges; track r.code) {
+        <button
+          (click)="rangeChange.emit(r.code)"
+          [class]="
+            range() === r.code
+              ? 'px-2.5 py-1 text-[12px] font-label-code font-semibold bg-surface-container-lowest text-primary shadow-sm rounded transition-all'
+              : 'px-2.5 py-1 text-[12px] font-label-code font-medium text-on-surface-variant hover:text-on-surface rounded transition-colors'
+          "
+          type="button"
+        >
+          {{ r.label }}
+        </button>
+      }
+    </div>
+  </div>
+  @if (series(); as series) {
+    <div class="flex flex-wrap items-center gap-space-lg py-space-sm bg-surface-container-low/60 px-space-md rounded-lg mb-space-md">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-sm bg-primary"></span>
+        <span class="font-body-sm text-body-sm text-on-surface-variant">Gross Sales:</span>
+        <span class="font-tabular-data text-[13px] font-bold text-on-surface">{{ series.totals.gross | money: { decimals: 0 } }}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-sm bg-secondary"></span>
+        <span class="font-body-sm text-body-sm text-on-surface-variant">Net Margin:</span>
+        <span class="font-tabular-data text-[13px] font-bold text-secondary">{{
+          (series.totals.net | money: { decimals: 0 }) + ' (' + (series.totals.netMarginPercent | num: { percent: true }) + ')'
+        }}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-sm bg-tertiary-fixed-dim"></span>
+        <span class="font-body-sm text-body-sm text-on-surface-variant">Fulfillment Cost:</span>
+        <span class="font-tabular-data text-[13px] font-bold text-on-surface">{{
+          series.totals.fulfillmentCost | money: { decimals: 0 }
+        }}</span>
+      </div>
+    </div>
+    <app-revenue-chart [peakIndex]="series.peakIndex" [points]="series.points"></app-revenue-chart>
+  } @else {
+    <app-skeleton height="340px" />
+  }
+</div>

@@ -1,0 +1,177 @@
+<div class="2xl:col-span-4 flex flex-col gap-space-md">
+  @if (profile(); as p) {
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md sticky top-20">
+      <div class="flex items-start justify-between pb-space-sm">
+        <div class="flex items-center gap-space-md">
+          <div class="relative">
+            <app-avatar [name]="p.name" [src]="p.avatarUrl" class="w-14 h-14 shadow-sm ring-2 ring-surface-container"></app-avatar>
+            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary-fixed rounded-full ring-2 ring-surface-container-lowest"></span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-headline-md text-headline-md text-on-surface tracking-tight truncate">{{ p.name }}</span>
+              @if (p.verified) {
+                <span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1">verified</span>
+              }
+            </div>
+            <span class="font-body-sm text-body-sm text-on-surface-variant truncate">{{ p.email }}</span>
+            <div class="flex items-center gap-space-xs mt-1">
+              <span
+                [class]="
+                  p.tier.tone === 'risk'
+                    ? 'bg-error-container text-on-error-container'
+                    : p.tier.tone === 'regular'
+                      ? 'bg-surface-container text-on-surface-variant'
+                      : 'bg-secondary-container text-on-secondary-container'
+                "
+                class="px-2 py-0.5 rounded-full font-label-code text-[10px] font-bold uppercase tracking-wider"
+              >
+                {{ p.tier.label }}
+              </span>
+              <span class="font-label-code text-[11px] text-on-surface-variant">{{ 'ID: #' + p.code }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-space-xs">
+        <div class="flex items-center justify-between text-on-surface">
+          <span class="font-label-code text-body-sm font-semibold uppercase tracking-wider text-on-surface-variant">RFM Score Index</span>
+          <span class="font-label-code text-body-sm font-bold text-secondary">{{ p.rfm.scoreLabel }}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-space-xs mt-1">
+          <div class="bg-surface-container-lowest p-2 rounded flex flex-col">
+            <span class="font-label-code text-[10px] text-on-surface-variant uppercase">Recency</span>
+            <span class="font-tabular-data text-body-md font-semibold text-on-surface">{{ p.rfm.recency.value }}</span>
+            <span class="font-label-code text-[10px] text-secondary"> {{ 'Grade: ' + p.rfm.recency.grade + '/5' }} </span>
+          </div>
+          <div class="bg-surface-container-lowest p-2 rounded flex flex-col">
+            <span class="font-label-code text-[10px] text-on-surface-variant uppercase">Frequency</span>
+            <span class="font-tabular-data text-body-md font-semibold text-on-surface">{{ p.rfm.frequency.value }}</span>
+            <span class="font-label-code text-[10px] text-secondary"> {{ 'Grade: ' + p.rfm.frequency.grade + '/5' }} </span>
+          </div>
+          <div class="bg-surface-container-lowest p-2 rounded flex flex-col">
+            <span class="font-label-code text-[10px] text-on-surface-variant uppercase">Monetary</span>
+            <span class="font-tabular-data text-body-md font-semibold text-on-surface">{{ p.rfm.monetary.value }}</span>
+            <span class="font-label-code text-[10px] text-secondary"> {{ 'Grade: ' + p.rfm.monetary.grade + '/5' }} </span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-space-xs">
+        <button
+          (click)="credit.emit()"
+          class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-primary gap-1"
+          type="button"
+        >
+          <span class="material-symbols-outlined text-[18px]">card_giftcard</span>
+          <span class="font-body-sm text-[11px] font-medium">Issue Credit</span>
+        </button>
+        <button
+          (click)="email.emit()"
+          class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-primary gap-1"
+          type="button"
+        >
+          <span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+          <span class="font-body-sm text-[11px] font-medium">Direct Email</span>
+        </button>
+        <button
+          (click)="upgrade.emit()"
+          class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-primary gap-1"
+          type="button"
+        >
+          <span class="material-symbols-outlined text-[18px]">loyalty</span>
+          <span class="font-body-sm text-[11px] font-medium">Upgrade Tier</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-space-xs pt-space-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-title-md text-body-md font-semibold text-on-surface">Recent Purchase Timeline</span>
+          <a
+            [queryParams]="{ q: p.email }"
+            class="font-body-sm text-body-sm text-secondary font-medium cursor-pointer"
+            routerLink="/admin/orders"
+            >{{ 'View All (' + (p.ordersCount | num) + ')' }}</a
+          >
+        </div>
+        <div class="flex flex-col gap-space-sm mt-1">
+          @for (o of p.recentOrders; track o.number) {
+            <div class="flex items-start gap-space-sm p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+              <div class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]"> {{ o.icon }} </span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-body-md text-body-md font-semibold text-on-surface truncate">{{ 'Order #' + o.number }}</span>
+                  <span class="font-tabular-data text-body-sm font-semibold text-on-surface">{{ o.total | money }}</span>
+                </div>
+                <div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px]">
+                  <span>{{ o.summary }}</span>
+                  <span class="text-secondary font-medium">{{ o.status }}</span>
+                </div>
+                <div class="font-label-code text-[10px] text-outline mt-0.5">
+                  {{ o.placedAtLabel + (o.fulfilledBy ? ' • Fulfilled by ' + o.fulfilledBy : '') }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="flex flex-col gap-space-xs pt-space-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-title-md text-body-md font-semibold text-on-surface">Support Ticket History</span>
+          @if (p.csatPercent !== undefined) {
+            <span
+              class="px-1.5 py-0.5 rounded font-label-code text-[10px] bg-secondary-container text-on-secondary-container font-semibold"
+            >
+              {{ 'CSAT: ' + p.csatPercent + '%' }}
+            </span>
+          }
+        </div>
+        <div class="flex flex-col gap-2 mt-1">
+          @for (t of p.tickets; track t.id) {
+            <div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-body-sm text-body-sm font-semibold text-on-surface">{{ '#' + t.id + ' • ' + t.subject }}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-code text-[10px]">{{
+                  t.status
+                }}</span>
+              </div>
+              @if (t.quote) {
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">{{ t.quote }}</p>
+              }
+              <div class="flex items-center justify-between text-[11px] text-outline font-label-code mt-0.5">
+                <span>{{ 'Agent: ' + t.agent }}</span>
+                <span>{{ 'Response Time: ' + t.responseTime }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      @if (p.manager; as m) {
+        <div class="pt-space-xs">
+          <div class="p-space-sm rounded-xl bg-primary text-on-primary flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-secondary-fixed">
+                <span class="material-symbols-outlined text-[20px]">support_agent</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-body-sm text-body-sm font-semibold leading-none">{{ m.role }}</span>
+                <span class="font-label-code text-[11px] text-on-primary-container leading-none mt-1">{{
+                  m.name + ' (' + m.tierLabel + ')'
+                }}</span>
+              </div>
+            </div>
+            <button
+              (click)="email.emit()"
+              class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-code text-body-sm font-semibold hover:bg-secondary-fixed transition-colors"
+              type="button"
+            >
+              {{ 'Contact' }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md h-96 animate-pulse"></div>
+  }
+</div>

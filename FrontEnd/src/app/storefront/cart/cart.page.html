@@ -1,0 +1,50 @@
+<div class="flex flex-col w-full">
+  <div class="w-full bg-surface-container-low py-space-sm px-gutter mb-space-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-space-xs text-body-sm font-body-sm text-on-surface-variant">
+      <div class="flex items-center gap-space-sm">
+        <a routerLink="/" class="flex items-center gap-1 hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">arrow_back</span> Continue Shopping</a>
+        <span>/</span>
+        <span class="text-on-surface font-medium">Cart &amp; Instant Checkout</span>
+      </div>
+      <div class="flex items-center gap-space-md">
+        <span class="hidden sm:flex items-center gap-1 font-label-code text-label-code text-secondary"><span class="material-symbols-outlined text-[16px]">lock</span> End-to-End Encrypted Tunnel (TLS 1.3)</span>
+        @if (store.cart()?.reservedUntil; as until) {
+          <span class="font-label-code text-label-code flex items-center gap-1">Order reserved: <span class="font-tabular-data font-bold text-primary"><app-countdown [until]="until" [short]="true" /></span></span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-gutter w-full pb-space-xl">
+    @if (store.error(); as err) {
+      <app-error-state [error]="err" (retry)="store.refresh()" />
+    } @else if (store.cart(); as cart) {
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+        <div class="lg:col-span-7 flex flex-col gap-space-lg">
+          <ol class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between gap-space-xs">
+            @for (s of steps(); track s.n; let last = $last) {
+              <li class="flex items-center gap-space-xs" [class.flex-1]="!last">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center font-tabular-data text-body-sm font-bold shrink-0" [class]="s.state === 'todo' ? 'bg-surface-container-high text-on-surface-variant' : 'bg-primary text-on-primary'">{{ s.n }}</span>
+                <span class="font-title-md text-body-md whitespace-nowrap" [class]="s.state === 'current' ? 'text-primary font-bold' : 'text-on-surface-variant'">{{ s.label }}</span>
+                @if (!last) { <span class="hidden sm:block flex-1 h-0.5 mx-space-xs" [class]="s.state === 'done' ? 'bg-secondary-fixed-dim' : 'bg-surface-container-high'"></span> }
+              </li>
+            }
+          </ol>
+
+          <app-cart-items [cart]="cart" [busy]="busy()" (quantity)="setQuantity($event)" (remove)="remove($event)" (addSuggestion)="addSuggestion($event)" />
+          @if (cart.itemCount > 0) {
+            <app-cart-coupon [cart]="cart" (apply)="applyCoupon($event)" (remove)="removeCoupon()" />
+            <app-shipping-section [cart]="cart" [form]="address" (pickSaved)="pickSaved($event)" (selectMethod)="selectMethod($event)" (blur)="saveAddress()" />
+            <app-payment-section [cart]="cart" [method]="method()" [form]="card" (methodChange)="method.set($event)" (savedCard)="setSavedCard($event)" />
+          }
+        </div>
+        <app-order-summary [cart]="cart" [disabled]="!canOrder()" [busy]="placing()" (placeOrder)="placeOrder()" />
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+        <app-skeleton class="lg:col-span-7" height="30rem" />
+        <app-skeleton class="lg:col-span-5" height="24rem" />
+      </div>
+    }
+  </div>
+</div>

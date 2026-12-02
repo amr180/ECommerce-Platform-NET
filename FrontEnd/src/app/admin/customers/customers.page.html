@@ -1,0 +1,36 @@
+<div class="w-full pb-space-xl">
+  <app-customers-header [exportHref]="exportHref()" (create)="create()" />
+
+  @if (summary.error() ?? list.error(); as err) {
+    <div class="mb-space-md"><app-error-state [error]="err" (retry)="reload()" /></div>
+  }
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">
+    <app-customers-kpis [summary]="summary.value()" />
+  </div>
+
+  <div class="grid grid-cols-1 2xl:grid-cols-12 gap-space-lg items-start">
+    <app-customers-list
+      [customers]="list.value()?.items ?? []"
+      [total]="list.value()?.total ?? 0"
+      [page]="pageNumber()"
+      [pageSize]="pageSize"
+      [segments]="summary.value()?.segments ?? []"
+      [segment]="segment()"
+      [sort]="sort()"
+      [query]="q() ?? ''"
+      [selected]="selected()"
+      (search)="search($event)"
+      (segmentChange)="setSegment($event)"
+      (sortChange)="setSort($event)"
+      (toggle)="toggle($event)"
+      (toggleAll)="toggleAll($event)"
+      (pageChange)="setPage($event)"
+      (open)="pick($event)"
+      (spotlight)="pick($event)"
+      (credit)="credit($event)"
+      (email)="email($event)"
+    />
+    <app-customer-spotlight [profile]="profile.value()" (credit)="credit()" (email)="email()" (upgrade)="upgrade()" />
+  </div>
+</div>

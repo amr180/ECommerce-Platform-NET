@@ -1,0 +1,86 @@
+@let p = product();
+<div
+  class="[content-visibility:auto] [contain-intrinsic-size:auto_440px] bg-surface-container-lowest rounded-3xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-all duration-300"
+>
+  <div>
+    <a [routerLink]="['/products', p.slug]" class="block"></a>
+    <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-surface-container-low mb-space-sm">
+      <img
+        [alt]="p.name"
+        [appImg]="p.imageUrl"
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      />
+      @if (p.badge) {
+        <span
+          class="absolute top-2.5 left-2.5 bg-primary text-secondary-fixed font-label-code text-[11px] font-bold px-2 py-0.5 rounded shadow"
+        >
+          {{ p.badge }}
+        </span>
+      }
+      <button
+        (click)="wishlistToggle.emit(p)"
+        [attr.aria-pressed]="wished()"
+        [class]="wished() ? 'text-error' : 'text-outline hover:text-error'"
+        class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center transition-colors"
+        type="button"
+      >
+        <span [style.font-variation-settings]="wished() ? '\'FILL\' 1' : null" class="material-symbols-outlined text-[18px]">favorite</span>
+      </button>
+    </div>
+    <div class="flex items-center justify-between text-body-sm mb-1">
+      <div class="flex items-center gap-1 text-secondary">
+        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1">star</span>
+        <span class="font-tabular-data font-bold text-primary">{{ p.rating | num: { decimals: 1 } }}</span>
+        <span class="text-outline">{{ '(' + (p.reviewCount | num) + ')' }}</span>
+      </div>
+      <span
+        [class]="
+          p.stockTone === 'critical'
+            ? 'bg-error-container/30 text-error'
+            : p.stockTone === 'good'
+              ? 'bg-secondary-container/40 text-on-secondary-container'
+              : 'bg-surface-container text-on-surface-variant'
+        "
+        class="px-2 py-0.5 rounded-full font-label-code font-bold"
+      >
+        {{ p.stockLabel }}
+      </span>
+    </div>
+    <h3 class="font-title-md text-title-md font-bold text-primary leading-snug">
+      <a [routerLink]="['/products', p.slug]" class="hover:underline">{{ p.name }}</a>
+    </h3>
+    @if (p.variants.length > 1) {
+      <div class="flex items-center gap-1.5 mt-2">
+        <span class="text-body-sm text-outline mr-1">Finish:</span>
+        @for (v of p.variants; track v.id) {
+          <button
+            (click)="selectVariant.set(v.id)"
+            [class.ring-2]="selected() === v.id"
+            [class.ring-primary]="selected() === v.id"
+            [style.background-color]="v.colorHex ?? '#c5c6cd'"
+            [title]="v.name"
+            class="w-4 h-4 rounded-full ring-offset-1 focus:outline-none"
+            type="button"
+          ></button>
+        }
+      </div>
+    }
+  </div>
+  <div class="mt-space-md pt-space-xs">
+    <div class="flex items-baseline gap-space-xs mb-space-sm">
+      <span class="font-tabular-data text-headline-md font-bold text-primary">{{ p.price | money }}</span>
+      @if (p.compareAtPrice) {
+        <span class="font-tabular-data text-body-md line-through text-outline">{{ p.compareAtPrice | money }}</span>
+      }
+    </div>
+    <button
+      (click)="add.emit({ product: p, variantId: selected() })"
+      [disabled]="!p.inStock"
+      class="w-full h-10 bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary rounded-xl font-body-md font-medium transition-colors flex items-center justify-center gap-2 group-hover:shadow disabled:opacity-50"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+      <span>{{ p.inStock ? 'Quick Add to Bag' : 'Out of stock' }}</span>
+    </button>
+  </div>
+</div>

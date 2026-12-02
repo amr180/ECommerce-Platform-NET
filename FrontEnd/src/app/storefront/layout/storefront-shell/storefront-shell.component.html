@@ -1,0 +1,213 @@
+<div class="shell" [class.collapsed]="collapsed()">
+
+  <!-- ============ DESKTOP SIDEBAR (neomorphic) ============ -->
+  <aside class="sidebar" [class.collapsed]="collapsed()" aria-label="Main navigation">
+    <div class="top-row">
+      <div class="brand-row" (click)="toggleSidebar()" role="button" tabindex="0" (keydown.enter)="toggleSidebar()" aria-label="Toggle sidebar">
+        <div class="brand-icon">
+          @if (config.config()?.logoUrl; as logo) {
+            <img [appImg]="logo" [alt]="config.storeName()" class="brand-img" />
+          } @else {
+            {{ config.storeName().charAt(0).toUpperCase() }}
+          }
+        </div>
+        <div class="brand-text">
+          <p class="brand-name">{{ config.storeName() }}</p>
+          @if (config.config()?.tagline; as tag) {
+            <p class="brand-sub">{{ tag }}</p>
+          }
+        </div>
+      </div>
+      <button type="button" class="expand-btn" (click)="toggleSidebar()" aria-label="Collapse sidebar">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+    </div>
+
+    <div class="side-scroll">
+      <div class="section-label">MENU</div>
+
+      <a routerLink="/" class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="exactMatch"
+         [attr.title]="collapsed() ? 'Home' : null" style="--i:0">
+        <span class="material-symbols-outlined ico">home</span><span class="label">Home</span>
+      </a>
+
+      @for (l of config.config()?.navigation ?? []; track l.label; let i = $index) {
+        <a [routerLink]="l.route" [queryParams]="l.queryParams" class="nav-item" [class.hot]="l.highlight"
+           routerLinkActive="active" [routerLinkActiveOptions]="exactMatch"
+           [attr.title]="collapsed() ? l.label : null" [style.--i]="i + 1">
+          <span class="material-symbols-outlined ico">{{ iconFor(l.label) }}</span><span class="label">{{ l.label }}</span>
+        </a>
+      }
+
+      @if ((config.config()?.utilityLinks?.length ?? 0) > 0) {
+        <div class="divider"></div>
+        <div class="section-label">HELP</div>
+        @for (l of config.config()?.utilityLinks ?? []; track l.label; let i = $index) {
+          <a [routerLink]="l.route" [queryParams]="l.queryParams" class="nav-item"
+             routerLinkActive="active" [routerLinkActiveOptions]="exactMatch"
+             [attr.title]="collapsed() ? l.label : null" [style.--i]="i + 8">
+            <span class="material-symbols-outlined ico">{{ iconFor(l.label) }}</span><span class="label">{{ l.label }}</span>
+          </a>
+        }
+      }
+
+      <div class="divider"></div>
+      <div class="section-label">ACCOUNT</div>
+
+      @if (auth.user(); as u) {
+        <div class="user-card" [attr.title]="collapsed() ? u.name : null">
+          <div class="avatar">{{ u.name.charAt(0).toUpperCase() }}</div>
+          <div class="user-text">
+            <div class="user-name">{{ u.name }}</div>
+            <div class="user-mail">{{ u.email }}</div>
+          </div>
+        </div>
+        <a routerLink="/account/orders" class="nav-item" routerLinkActive="active" [attr.title]="collapsed() ? 'My orders' : null">
+          <span class="material-symbols-outlined ico">receipt_long</span><span class="label">My orders</span>
+        </a>
+        <a routerLink="/account" class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="exactMatch" [attr.title]="collapsed() ? 'Account' : null">
+          <span class="material-symbols-outlined ico">settings</span><span class="label">Account</span>
+        </a>
+        <button type="button" class="nav-item" (click)="auth.logout()" [attr.title]="collapsed() ? 'Sign out' : null">
+          <span class="material-symbols-outlined ico">logout</span><span class="label">Sign out</span>
+        </button>
+      } @else {
+        <a routerLink="/login" class="nav-item" routerLinkActive="active" [attr.title]="collapsed() ? 'Sign in' : null">
+          <span class="material-symbols-outlined ico">login</span><span class="label">Sign in</span>
+        </a>
+      }
+    </div>
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="content">
+
+    <header class="header" [class.header-hidden]="headerHidden()">
+      @if (config.config(); as c) {
+        <div class="announce">
+          @if (c.announcement; as a) {
+            <span class="announce-msg">
+              <span class="material-symbols-outlined">bolt</span>
+              <span class="truncate">{{ a.shortMessage ?? a.message }}</span>
+            </span>
+          } @else {
+            <span></span>
+          }
+          <span class="chip">
+            <span class="material-symbols-outlined">public</span>{{ c.currency }}
+          </span>
+        </div>
+      }
+
+      <div class="header-main">
+        <!-- brand (mobile / tablet only; desktop has it in the sidebar) -->
+        <a routerLink="/" class="mini-brand">
+          <span class="mini-icon">
+            @if (config.config()?.logoUrl; as logo) {
+              <img [appImg]="logo" [alt]="config.storeName()" class="brand-img" />
+            } @else {
+              {{ config.storeName().charAt(0).toUpperCase() }}
+            }
+          </span>
+          <span class="mini-name">{{ config.storeName() }}</span>
+        </a>
+
+        <div class="search-box">
+          <span class="material-symbols-outlined">search</span>
+          <input #desktopSearch type="text" placeholder="Search products, categories, SKU..." (keydown.enter)="search(desktopSearch.value)" />
+        </div>
+
+        <div class="header-actions">
+          <a routerLink="/account/wishlist" class="icon-btn" aria-label="Wishlist">
+            <span class="material-symbols-outlined">favorite</span>
+            @if (wishlist.count() > 0) { <span class="count">{{ wishlist.count() }}</span> }
+          </a>
+          <a routerLink="/cart" class="icon-btn" aria-label="Cart">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            @if (cart.count() > 0) { <span class="count">{{ cart.count() }}</span> }
+          </a>
+        </div>
+      </div>
+
+      @if (searchOpen()) {
+        <div class="m-search">
+          <div class="search-box always">
+            <span class="material-symbols-outlined">search</span>
+            <input #mobileSearch id="mobileSearchInput" type="text" placeholder="Search products…" (keydown.enter)="search(mobileSearch.value)" />
+          </div>
+        </div>
+      }
+    </header>
+
+    <main class="main">
+      <router-outlet />
+    </main>
+
+    <app-storefront-footer />
+  </div>
+
+  <!-- ============ MOBILE BOTTOM NAV ============ -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <a routerLink="/" class="bn-item" routerLinkActive="active" [routerLinkActiveOptions]="exactMatch">
+      <span class="material-symbols-outlined">home</span><span class="label">Home</span>
+    </a>
+    <button type="button" class="bn-item bn-search" [class.active]="searchOpen()" (click)="toggleSearch()" aria-label="Search">
+      <span class="material-symbols-outlined">search</span><span class="label">Search</span>
+    </button>
+    <a routerLink="/account/wishlist" class="bn-item" routerLinkActive="active">
+      <span class="material-symbols-outlined">favorite</span><span class="label">Wishlist</span>
+      @if (wishlist.count() > 0) { <span class="count">{{ wishlist.count() }}</span> }
+    </a>
+    <a routerLink="/cart" class="bn-item" routerLinkActive="active">
+      <span class="material-symbols-outlined">shopping_bag</span><span class="label">Cart</span>
+      @if (cart.count() > 0) { <span class="count">{{ cart.count() }}</span> }
+    </a>
+    <button type="button" class="bn-item" [class.active]="menuOpen()" (click)="menuOpen.set(true)" aria-label="Open menu">
+      <span class="material-symbols-outlined">menu</span><span class="label">Menu</span>
+    </button>
+  </nav>
+
+  <!-- ============ MOBILE BOTTOM SHEET ============ -->
+  @if (menuOpen()) {
+    <div class="sheet-backdrop" (click)="menuOpen.set(false)"></div>
+    <nav class="sheet" aria-label="Mobile navigation">
+      <button type="button" class="handle" (click)="menuOpen.set(false)" aria-label="Close menu"></button>
+
+      @if (auth.user(); as u) {
+        <div class="user-card">
+          <div class="avatar">{{ u.name.charAt(0).toUpperCase() }}</div>
+          <div class="user-text">
+            <div class="user-name">{{ u.name }}</div>
+            <div class="user-mail">{{ u.email }}</div>
+          </div>
+        </div>
+      }
+
+      <div class="section-label">MENU</div>
+      @for (l of config.config()?.navigation ?? []; track l.label; let i = $index) {
+        <a [routerLink]="l.route" [queryParams]="l.queryParams" class="nav-item" [class.hot]="l.highlight"
+           routerLinkActive="active" [routerLinkActiveOptions]="exactMatch" [style.--i]="i">
+          <span class="material-symbols-outlined ico">{{ iconFor(l.label) }}</span><span class="label">{{ l.label }}</span>
+        </a>
+      }
+
+      @if ((config.config()?.utilityLinks?.length ?? 0) > 0) {
+        <div class="divider"></div>
+        @for (l of config.config()?.utilityLinks ?? []; track l.label; let i = $index) {
+          <a [routerLink]="l.route" [queryParams]="l.queryParams" class="nav-item" [style.--i]="i + 6">
+            <span class="material-symbols-outlined ico">{{ iconFor(l.label) }}</span><span class="label">{{ l.label }}</span>
+          </a>
+        }
+      }
+
+      <div class="divider"></div>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/account/orders" class="nav-item"><span class="material-symbols-outlined ico">receipt_long</span><span class="label">My orders</span></a>
+        <a routerLink="/account" class="nav-item"><span class="material-symbols-outlined ico">settings</span><span class="label">Account</span></a>
+        <button type="button" class="nav-item" (click)="auth.logout(); menuOpen.set(false)"><span class="material-symbols-outlined ico">logout</span><span class="label">Sign out</span></button>
+      } @else {
+        <a routerLink="/login" class="nav-item active"><span class="material-symbols-outlined ico">login</span><span class="label">Sign in</span></a>
+      }
+    </nav>
+  }
+</div>

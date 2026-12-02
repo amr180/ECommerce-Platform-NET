@@ -1,0 +1,31 @@
+@if (faqs().length) {
+  <section class="w-full py-space-xl bg-surface-container-low">
+    <div class="max-w-4xl mx-auto px-gutter">
+      <div class="text-center mb-space-lg">
+        <span class="font-label-code text-label-code text-secondary font-bold uppercase tracking-wider">Clear Commitments</span>
+        <h2 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight mt-1">Frequently Asked Questions</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">Everything you need to know before placing your order today.</p>
+      </div>
+      <div class="space-y-space-sm" id="faq-container">
+        @for (f of faqs(); track f.id) {
+          <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+            <button
+              (click)="toggle(f.id)"
+              [attr.aria-expanded]="openId() === f.id"
+              class="w-full px-space-md py-space-sm text-left flex items-center justify-between hover:bg-surface-container-high/10 transition-colors"
+              type="button"
+            >
+              <span class="font-title-md text-title-md font-bold text-primary">{{ f.question }}</span>
+              <span [class.rotate-180]="openId() === f.id" class="material-symbols-outlined text-outline transition-transform duration-300"
+                >expand_more</span
+              >
+            </button>
+            @if (openId() === f.id) {
+              <div class="px-space-md pb-space-md text-body-md text-on-surface-variant">{{ f.answer }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

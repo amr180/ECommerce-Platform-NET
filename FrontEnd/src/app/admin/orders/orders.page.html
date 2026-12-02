@@ -1,0 +1,50 @@
+<div class="w-full pb-space-xl">
+  <app-orders-header [summary]="summary.value()" (refresh)="refresh()" />
+
+  @if (summary.error() ?? list.error(); as err) {
+    <div class="mb-space-md"><app-error-state [error]="err" (retry)="refresh()" /></div>
+  }
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+    <app-orders-kpis [summary]="summary.value()" />
+  </div>
+
+  <app-orders-toolbar
+    [query]="q() ?? ''"
+    [status]="status()"
+    [counts]="list.value()?.counts"
+    [selectedCount]="selected().size"
+    [exportHref]="exportHref()"
+    (search)="search($event)"
+    (statusChange)="setStatus($event)"
+    (bulkLabels)="queueSelected()"
+  />
+
+  <app-orders-table
+    [orders]="list.value()?.items ?? []"
+    [total]="list.value()?.total ?? 0"
+    [page]="pageNumber()"
+    [pageSize]="pageSize"
+    [selected]="selected()"
+    (toggle)="toggle($event)"
+    (toggleAll)="toggleAll($event)"
+    (clearSelection)="selected.set(emptySet)"
+    (queueSelected)="queueSelected()"
+    (pageChange)="setPage($event)"
+    (rowAction)="rowAction($event)"
+  />
+
+  @if (queue().length) {
+    <app-batch-label-widget
+      [queue]="queue()"
+      [options]="labelOptions.value()"
+      [formatCode]="formatCode()"
+      [stationCode]="stationCode()"
+      [busy]="printing()"
+      (remove)="queue.set(queue().filter((q) => q.orderId !== $event))"
+      (formatChange)="formatCode.set($event)"
+      (stationChange)="stationCode.set($event)"
+      (print)="printBatch()"
+    />
+  }
+</div>

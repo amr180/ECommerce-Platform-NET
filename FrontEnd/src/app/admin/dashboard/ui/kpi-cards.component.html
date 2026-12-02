@@ -1,0 +1,120 @@
+@if (overview(); as o) {
+  <div
+    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group"
+  >
+    <div
+      class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary-fixed/10 rounded-full blur-xl group-hover:bg-secondary-fixed/20 transition-all pointer-events-none"
+    ></div>
+    <div class="flex items-start justify-between">
+      <div>
+        <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Gross Revenue</span>
+        <div class="font-tabular-data text-[26px] font-bold text-on-surface mt-1 leading-tight tracking-tight">
+          {{ o.revenue.value | money }}
+        </div>
+      </div>
+      <div class="p-2 rounded-lg bg-surface-container-low text-primary">
+        <span class="material-symbols-outlined text-[20px]">payments</span>
+      </div>
+    </div>
+    <div class="mt-space-md pt-space-xs flex items-center justify-between">
+      <div [class]="trendTextClass(o.revenue.delta)" class="flex items-center gap-1 font-label-code text-label-code font-semibold">
+        <span class="material-symbols-outlined text-[16px]"> {{ trendIcon(o.revenue.delta) }} </span>
+        <span>{{ o.revenue.delta | delta }}</span>
+        <span class="text-on-surface-variant font-normal">{{ o.revenue.delta.comparedTo }}</span>
+      </div>
+      <app-sparkline [values]="o.revenue.sparkline" class="w-16 h-6 text-secondary"></app-sparkline>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+    <div class="flex items-start justify-between">
+      <div>
+        <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Store Conversion Rate</span>
+        <div class="font-tabular-data text-[26px] font-bold text-on-surface mt-1 leading-tight tracking-tight">
+          {{ o.conversion.rate | num: { percent: true, decimals: 2 } }}
+        </div>
+      </div>
+      <div class="p-2 rounded-lg bg-surface-container-low text-primary">
+        <span class="material-symbols-outlined text-[20px]">ads_click</span>
+      </div>
+    </div>
+    <div class="mt-space-md pt-space-xs flex items-center justify-between">
+      <div [class]="trendTextClass(o.conversion.delta)" class="flex items-center gap-1 font-label-code text-label-code font-semibold">
+        <span class="material-symbols-outlined text-[16px]"> {{ trendIcon(o.conversion.delta, 'arrow') }} </span>
+        <span>{{ o.conversion.delta | delta }}</span>
+      </div>
+      <div class="flex items-center gap-2 font-label-code text-[11px] text-on-surface-variant">
+        <span class="flex items-center gap-0.5"
+          ><span class="material-symbols-outlined text-[13px]">desktop_windows</span>
+          {{ o.conversion.desktopRate | num: { percent: true } }}</span
+        >
+        <span class="text-outline-variant">/</span>
+        <span class="flex items-center gap-0.5"
+          ><span class="material-symbols-outlined text-[13px]">smartphone</span>
+          {{ o.conversion.mobileRate | num: { percent: true } }}</span
+        >
+      </div>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+    <div class="flex items-start justify-between">
+      <div>
+        <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Average Order Value</span>
+        <div class="font-tabular-data text-[26px] font-bold text-on-surface mt-1 leading-tight tracking-tight">
+          {{ o.aov.value | money }}
+        </div>
+      </div>
+      <div class="p-2 rounded-lg bg-surface-container-low text-primary">
+        <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+      </div>
+    </div>
+    <div class="mt-space-md pt-space-xs flex items-center justify-between">
+      <div [class]="trendTextClass(o.aov.delta)" class="flex items-center gap-1 font-label-code text-label-code font-semibold">
+        <span class="material-symbols-outlined text-[16px]"> {{ trendIcon(o.aov.delta) }} </span>
+        <span>{{ o.aov.delta | delta }}</span>
+        <span class="text-on-surface-variant font-normal">{{
+          '(' + (o.aov.delta.secondaryPercent | num: { percent: true, signed: true }) + ')'
+        }}</span>
+      </div>
+      @if (o.aov.target !== undefined) {
+        <span class="font-label-code text-[11px] text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded">
+          {{ 'Target: ' + (o.aov.target | money) }}
+        </span>
+      }
+    </div>
+  </div>
+  <div
+    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow border-l-4 border-l-error"
+  >
+    <div class="flex items-start justify-between">
+      <div>
+        <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Fulfillment Backlog</span>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="font-tabular-data text-[26px] font-bold text-on-surface leading-tight tracking-tight">{{
+            o.backlog.count | num
+          }}</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">orders queued</span>
+        </div>
+      </div>
+      <div class="p-2 rounded-lg bg-error-container text-error">
+        <span class="material-symbols-outlined text-[20px]">schedule</span>
+      </div>
+    </div>
+    <div class="mt-space-md pt-space-xs flex items-center justify-between font-label-code text-label-code">
+      <div class="flex items-center gap-1.5 text-error font-medium">
+        <span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+        <span>{{ o.backlog.expeditedLabel }}</span>
+      </div>
+      <a
+        [queryParams]="{ status: 'unfulfilled' }"
+        class="text-primary hover:underline font-semibold flex items-center text-[11px]"
+        routerLink="/admin/orders"
+      >
+        Fulfill →
+      </a>
+    </div>
+  </div>
+} @else {
+  @for (i of [1, 2, 3, 4]; track i) {
+    <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm h-[132px] animate-pulse"></div>
+  }
+}

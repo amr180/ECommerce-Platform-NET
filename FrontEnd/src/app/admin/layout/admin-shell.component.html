@@ -1,0 +1,157 @@
+<!-- mobile backdrop -->
+@if (drawerOpen()) {
+  <div class="fixed inset-0 z-40 bg-[rgba(15,23,42,0.45)] backdrop-blur-[4px] lg:hidden" (click)="drawerOpen.set(false)"></div>
+}
+
+<aside
+  class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.06)] transition-transform duration-200 lg:translate-x-0"
+  [class.-translate-x-full]="!drawerOpen()"
+  aria-label="Admin navigation"
+>
+  <div class="h-16 px-space-md flex items-center justify-between bg-primary">
+    <div class="flex items-center gap-space-sm min-w-0">
+      @if (config.config()?.logoUrl) {
+        <img [appImg]="config.config()?.logoUrl" [alt]="config.storeName()" class="h-8 w-auto object-contain" />
+      }
+      <span class="font-title-md text-title-md font-bold text-on-primary tracking-tight truncate">{{ config.storeName() }} Admin</span>
+    </div>
+    <button type="button" class="lg:hidden text-on-primary-container hover:text-on-primary p-space-xs rounded-lg transition-colors" (click)="drawerOpen.set(false)" aria-label="Close menu">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+  </div>
+
+  <div class="px-space-md py-space-sm">
+    <div class="flex items-center justify-between px-space-sm py-space-xs bg-primary-container rounded-lg">
+      <div class="flex items-center gap-space-xs min-w-0">
+        <span class="w-2 h-2 rounded-full bg-secondary-fixed shrink-0"></span>
+        <span class="font-label-code text-label-code text-on-primary truncate">{{ status.value()?.environmentLabel ?? '…' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-space-sm py-space-sm">
+    <div class="px-space-sm pb-space-xs font-label-code text-label-code text-on-primary-container uppercase tracking-wider">Main Management</div>
+    <nav class="flex flex-col gap-space-xs">
+      @for (item of main; track item.path) {
+        <a
+          [routerLink]="['/admin', item.path]"
+          routerLinkActive
+          #rla="routerLinkActive"
+          class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors"
+          [class]="rla.isActive ? 'bg-primary-container text-on-primary font-title-md' : 'text-on-primary-container hover:bg-primary-container hover:text-on-primary'"
+        >
+          <span class="material-symbols-outlined text-[20px]">{{ item.icon }}</span>
+          <span class="font-body-md text-body-md">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+    <div class="mt-space-lg px-space-sm pb-space-xs font-label-code text-label-code text-on-primary-container uppercase tracking-wider">System Config</div>
+    <nav class="flex flex-col gap-space-xs">
+      @for (item of system; track item.path) {
+        <a
+          [routerLink]="['/admin', item.path]"
+          routerLinkActive
+          #rla2="routerLinkActive"
+          class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors"
+          [class]="rla2.isActive ? 'bg-primary-container text-on-primary font-title-md' : 'text-on-primary-container hover:bg-primary-container hover:text-on-primary'"
+        >
+          <span class="material-symbols-outlined text-[20px]">{{ item.icon }}</span>
+          <span class="font-body-md text-body-md">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+
+  <div class="p-space-md bg-primary-container/40 flex items-center justify-between">
+    <div class="flex items-center gap-space-sm min-w-0">
+      <div class="w-2.5 h-2.5 rounded-full bg-secondary-fixed shrink-0"></div>
+      <div class="truncate">
+        <div class="font-label-code text-label-code text-on-primary leading-none truncate">Node: {{ status.value()?.nodeId ?? '—' }}</div>
+        <div class="font-body-sm text-body-sm text-on-primary-container leading-none mt-1">Sync: {{ status.value()?.syncHealthPercent ?? '—' }}% OK</div>
+      </div>
+    </div>
+    <span class="material-symbols-outlined text-[18px] text-on-primary-container">lan</span>
+  </div>
+</aside>
+
+<div class="lg:pl-64">
+  <header class="fixed top-0 left-0 lg:left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-30 flex items-center justify-between gap-space-sm px-space-md lg:px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex items-center gap-space-sm flex-1 max-w-xl min-w-0">
+      <button type="button" class="lg:hidden p-space-xs text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container-low" (click)="drawerOpen.set(true)" aria-label="Open menu">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <div class="relative w-full min-w-0">
+        <span class="absolute left-space-sm top-1/2 -translate-y-1/2 material-symbols-outlined text-[18px] text-outline">search</span>
+        <input
+          #q
+          type="text"
+          class="w-full pl-9 pr-4 sm:pr-14 py-space-xs bg-surface-container-low text-on-surface placeholder:text-outline text-body-md rounded-lg outline-none focus:bg-surface-container-lowest transition-colors"
+          placeholder="Search orders, SKUs…"
+          (keydown.enter)="search(q.value)"
+        />
+        <span class="hidden sm:block absolute right-space-sm top-1/2 -translate-y-1/2 font-label-code text-label-code text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded-DEFAULT">⌘K</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-space-xs sm:gap-space-md shrink-0">
+      <a routerLink="/admin/inventory" [queryParams]="{ status: 'low' }" class="flex items-center gap-space-xs px-space-sm sm:px-space-md py-space-xs bg-primary text-on-primary hover:bg-primary-container rounded-lg text-body-md font-medium transition-colors">
+        <span class="material-symbols-outlined text-[18px]">add_circle</span>
+        <span class="hidden md:inline">Quick Restock</span>
+      </a>
+      <div class="hidden sm:block h-6 w-px bg-outline-variant"></div>
+
+      <div class="relative" (appClickOutside)="alertsOpen.set(false)">
+        <button type="button" class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors rounded-lg hover:bg-surface-container-low" (click)="alertsOpen.set(!alertsOpen()); profileOpen.set(false)" aria-label="Alerts">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          @if ((status.value()?.alerts?.length ?? 0) > 0) {
+            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span>
+          }
+        </button>
+        @if (alertsOpen()) {
+          <div class="absolute right-0 mt-space-xs w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-outline-variant bg-surface-container-lowest shadow-[0_4px_12px_-2px_rgba(15,23,42,0.06)] overflow-hidden">
+            @for (a of status.value()?.alerts ?? []; track a.id) {
+              <a [routerLink]="a.route" class="block px-space-md py-space-sm hover:bg-surface-container-low border-b border-surface-container last:border-0">
+                <div class="font-title-md text-body-md text-on-surface">{{ a.title }}</div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant">{{ a.detail }}</div>
+              </a>
+            } @empty {
+              <div class="px-space-md py-space-md font-body-md text-body-md text-on-surface-variant">No active alerts.</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="relative" (appClickOutside)="profileOpen.set(false)">
+        <button type="button" class="flex items-center gap-space-sm pl-space-xs" (click)="profileOpen.set(!profileOpen()); alertsOpen.set(false)" aria-label="Account menu">
+          @if (auth.user(); as u) {
+            <app-avatar [name]="u.name" [src]="u.avatarUrl" class="w-8 h-8" />
+            <div class="hidden xl:flex flex-col text-left">
+              <div class="flex items-center gap-space-xs">
+                <span class="font-title-md text-body-md font-semibold text-on-surface leading-none">{{ u.name }}</span>
+                @if (u.roleLabel) {
+                  <span class="px-1.5 py-0.5 font-label-code text-[10px] uppercase font-semibold rounded-full bg-secondary-container text-on-secondary-container leading-none">{{ u.roleLabel }}</span>
+                }
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant leading-none mt-1">{{ u.email }}</span>
+            </div>
+          }
+        </button>
+        @if (profileOpen()) {
+          <div class="absolute right-0 mt-space-xs w-56 rounded-lg border border-outline-variant bg-surface-container-lowest shadow-[0_4px_12px_-2px_rgba(15,23,42,0.06)] overflow-hidden">
+            <div class="px-space-md py-space-sm border-b border-surface-container">
+              <div class="font-title-md text-body-md text-on-surface truncate">{{ auth.user()?.name }}</div>
+              <div class="font-body-sm text-body-sm text-on-surface-variant truncate">{{ auth.user()?.email }}</div>
+            </div>
+            <button type="button" class="w-full flex items-center gap-space-sm px-space-md py-space-sm text-left hover:bg-surface-container-low font-body-md text-body-md text-on-surface" (click)="auth.logout()">
+              <span class="material-symbols-outlined text-[18px]">logout</span> Sign out
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-16 px-space-md lg:px-space-lg min-h-screen bg-background">
+    <router-outlet />
+  </main>
+</div>

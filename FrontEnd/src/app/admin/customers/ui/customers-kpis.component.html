@@ -1,0 +1,108 @@
+@if (summary(); as s) {
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-body-sm text-on-surface-variant uppercase tracking-wider">Total Active Customers</span>
+      <span class="p-1.5 rounded-lg bg-surface-container text-primary material-symbols-outlined text-[18px]">groups</span>
+    </div>
+    <div class="mt-space-md flex items-baseline justify-between">
+      <div class="font-display-lg text-display-lg text-on-surface tracking-tight">{{ s.active.value | num }}</div>
+      <div
+        [class]="
+          s.active.delta.trend === 'negative'
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-secondary-container text-on-secondary-container'
+        "
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full font-label-code text-[11px] font-semibold"
+      >
+        <span class="material-symbols-outlined text-[13px]"> {{ trendIcon(s.active.delta, 'arrow') }} </span>
+        <span>{{ s.active.delta | delta }}</span>
+      </div>
+    </div>
+    <div class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between">
+      <span>{{ s.active.windowLabel }}</span>
+      <span class="font-tabular-data text-body-sm text-on-surface">{{ s.active.verifiedLabel }}</span>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-body-sm text-on-surface-variant uppercase tracking-wider">Lifetime Value Avg</span>
+      <span class="p-1.5 rounded-lg bg-surface-container text-primary material-symbols-outlined text-[18px]">payments</span>
+    </div>
+    <div class="mt-space-md flex items-baseline justify-between">
+      <div class="font-display-lg text-display-lg text-on-surface tracking-tight font-tabular-data">
+        {{ s.lifetimeValue.value | money }}
+      </div>
+      <div
+        [class]="
+          s.lifetimeValue.delta.trend === 'negative'
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-secondary-container text-on-secondary-container'
+        "
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full font-label-code text-[11px] font-semibold"
+      >
+        <span class="material-symbols-outlined text-[13px]"> {{ trendIcon(s.lifetimeValue.delta, 'arrow') }} </span>
+        <span>{{ s.lifetimeValue.delta | delta }}</span>
+      </div>
+    </div>
+    <div class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between">
+      <span>{{ s.lifetimeValue.cohortLabel }}</span>
+      <span class="font-tabular-data text-body-sm text-on-surface">{{ s.lifetimeValue.ordersPerYearLabel }}</span>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-body-sm text-on-surface-variant uppercase tracking-wider">Churn Risk</span>
+      <span class="p-1.5 rounded-lg bg-surface-container text-primary material-symbols-outlined text-[18px]">warning</span>
+    </div>
+    <div class="mt-space-md flex items-baseline justify-between">
+      <div class="font-display-lg text-display-lg text-on-surface tracking-tight font-tabular-data">
+        {{ s.churnRisk.percent | num: { percent: true } }}
+      </div>
+      <div
+        [class]="
+          s.churnRisk.delta.trend === 'negative'
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-secondary-container text-on-secondary-container'
+        "
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full font-label-code text-[11px] font-semibold"
+      >
+        <span class="material-symbols-outlined text-[13px]"> {{ trendIcon(s.churnRisk.delta, 'arrow') }} </span>
+        <span>{{ s.churnRisk.delta | delta }}</span>
+      </div>
+    </div>
+    <div class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between">
+      <span>{{ s.churnRisk.thresholdLabel }}</span>
+      <span class="font-tabular-data text-body-sm text-on-surface">{{ s.churnRisk.flaggedLabel }}</span>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-body-sm text-on-surface-variant uppercase tracking-wider">VIP Tier Share</span>
+      <span class="p-1.5 rounded-lg bg-surface-container text-primary material-symbols-outlined text-[18px]">workspace_premium</span>
+    </div>
+    <div class="mt-space-md flex items-baseline justify-between">
+      <div class="font-display-lg text-display-lg text-on-surface tracking-tight font-tabular-data">
+        {{ s.vipShare.percent | num: { percent: true } }}
+      </div>
+      <div
+        [class]="
+          s.vipShare.delta.trend === 'negative'
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-secondary-container text-on-secondary-container'
+        "
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full font-label-code text-[11px] font-semibold"
+      >
+        <span class="material-symbols-outlined text-[13px]"> {{ trendIcon(s.vipShare.delta, 'arrow') }} </span>
+        <span>{{ s.vipShare.delta | delta }}</span>
+      </div>
+    </div>
+    <div class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between">
+      <span>{{ s.vipShare.contributionLabel }}</span>
+      <span class="font-tabular-data text-body-sm text-secondary font-semibold">{{ s.vipShare.gmvShareLabel }}</span>
+    </div>
+  </div>
+} @else {
+  @for (i of [1, 2, 3, 4]; track i) {
+    <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm h-[132px] animate-pulse"></div>
+  }
+}

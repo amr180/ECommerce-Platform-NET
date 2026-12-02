@@ -1,0 +1,45 @@
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm lg:col-span-2 flex flex-col justify-between">
+  <div class="flex items-center justify-between pb-space-sm">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary text-[20px]">domain</span>
+      <h2 class="font-title-md text-title-md text-on-surface font-bold">Distribution Network Saturation</h2>
+    </div>
+    <span class="font-label-code text-[11px] text-on-surface-variant uppercase">{{
+      'Target Max: ' + network().targetMaxPercent + '%'
+    }}</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm my-space-sm">
+    @for (h of network().hubs; track h.id) {
+      <div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-label-code text-[11px] font-semibold text-on-surface">{{ h.name }}</span>
+          <span
+            [class]="h.saturationPercent >= network().targetMaxPercent ? 'text-amber-600' : 'text-secondary'"
+            class="font-tabular-data text-body-sm font-bold"
+          >
+            {{ (h.saturationPercent | num) + '%' }}
+          </span>
+        </div>
+        <div class="w-full h-1.5 bg-surface-container rounded-full my-2 overflow-hidden">
+          <div
+            [class]="h.saturationPercent >= network().targetMaxPercent ? 'bg-amber-500' : 'bg-secondary'"
+            [style.width.%]="h.saturationPercent"
+            class="h-full"
+          ></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-label-code text-on-surface-variant">
+          <span>{{ 'Occupied: ' + (h.occupiedM3 | num) + ' m³' }}</span>
+          <span class="text-on-surface-variant">{{ 'Cap: ' + (h.capacityM3 | num) + ' m³' }}</span>
+        </div>
+      </div>
+    }
+  </div>
+  <div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-space-xs">
+    <span class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[16px] text-secondary">verified</span> {{ network().routingNote }}
+    </span>
+    <a [queryParams]="{ tab: 'shipping' }" class="text-primary font-semibold hover:underline text-body-sm" routerLink="/admin/settings"
+      >Configure Allocations →</a
+    >
+  </div>
+</div>

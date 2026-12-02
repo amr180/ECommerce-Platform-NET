@@ -1,0 +1,35 @@
+<div
+  class="bg-primary-container text-on-primary px-space-md py-space-xs rounded-lg mt-space-sm flex flex-wrap items-center justify-between gap-space-sm shadow-sm"
+  id="bulk-banner"
+>
+  <div class="flex items-center gap-space-sm">
+    <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+    <span class="font-body-md text-body-md font-medium"
+      ><strong class="font-tabular-data text-secondary-fixed"> {{ count() }} </strong> {{ count() === 1 ? 'SKU' : 'SKUs' }} selected in
+      current view</span
+    >
+  </div>
+  <div class="flex items-center gap-space-xs">
+    <button
+      (click)="safety.emit()"
+      class="px-space-sm py-1 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 rounded font-label-code text-label-code text-on-primary transition-colors flex items-center gap-1"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[14px]">tune</span> Adjust Safety Threshold
+    </button>
+    <button
+      (click)="groupPo.emit()"
+      class="px-space-sm py-1 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 rounded font-label-code text-label-code text-on-primary transition-colors flex items-center gap-1"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span> Trigger Group PO
+    </button>
+    <button
+      (click)="transfer.emit()"
+      class="px-space-sm py-1 bg-secondary text-on-secondary rounded font-label-code text-label-code font-semibold transition-colors flex items-center gap-1"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[14px]">sync_alt</span> Transfer Between Hubs
+    </button>
+  </div>
+</div>

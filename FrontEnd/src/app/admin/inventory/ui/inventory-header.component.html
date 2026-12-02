@@ -1,0 +1,44 @@
+<div class="flex flex-wrap items-center justify-between gap-space-md py-space-md">
+  <div class="flex flex-col min-w-0">
+    <div class="flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant">
+      <span>LOGISTICS & FULFILLMENT</span>
+      <span>/</span>
+      <span class="text-on-surface font-semibold">GLOBAL INVENTORY CONTROL</span>
+    </div>
+    <div class="flex items-center gap-space-sm mt-1">
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Warehouse & Stock Ledger</h1>
+      <span
+        class="px-2 py-0.5 font-label-code text-[11px] rounded-full bg-secondary-container text-on-secondary-container font-semibold flex items-center gap-1"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        REAL-TIME TELEMETRY ACTIVE
+      </span>
+    </div>
+  </div>
+  <div class="flex items-center gap-space-sm">
+    <button
+      (click)="importCsv.emit()"
+      class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-lowest text-on-surface hover:bg-surface-container-low rounded-lg font-body-md text-body-md font-medium shadow-sm transition-all"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[18px] text-on-surface-variant">upload_file</span>
+      <span>Bulk CSV Import</span>
+    </button>
+    <button
+      (click)="transfer.emit()"
+      class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-lowest text-on-surface hover:bg-surface-container-low rounded-lg font-body-md text-body-md font-medium shadow-sm transition-all"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[18px] text-on-surface-variant">swap_horiz</span>
+      <span>Inter-Hub Transfer</span>
+    </button>
+    <button
+      (click)="purchaseOrder.emit()"
+      class="flex items-center gap-space-xs px-space-md py-space-xs bg-primary text-on-primary hover:bg-primary-container rounded-lg font-body-md text-body-md font-semibold shadow-md transition-all"
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[18px]">add_box</span>
+      <span>{{ 'New Purchase Order' }}</span>
+    </button>
+  </div>
+</div>

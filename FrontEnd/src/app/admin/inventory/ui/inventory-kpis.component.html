@@ -1,0 +1,83 @@
+@if (summary(); as s) {
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Total SKUs Tracked</span>
+      <span class="material-symbols-outlined text-outline text-[20px]">inventory_2</span>
+    </div>
+    <div class="flex items-baseline justify-between mt-space-sm">
+      <div class="font-tabular-data text-headline-lg font-bold text-on-surface">{{ s.totalSkus.value | num }}</div>
+      <div
+        class="flex items-center gap-0.5 font-label-code text-[11px] text-secondary font-semibold bg-secondary-container/40 px-1.5 py-0.5 rounded-full"
+      >
+        <span class="material-symbols-outlined text-[14px]">trending_up</span> {{ s.totalSkus.changeLabel }}
+      </div>
+    </div>
+    <div
+      class="mt-2 pt-2 bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-1.5 flex items-center justify-between text-body-sm text-on-surface-variant"
+    >
+      <span>{{ s.totalSkus.hubsLabel }}</span>
+      <span class="font-tabular-data text-primary font-medium">{{ s.totalSkus.fillRateLabel }}</span>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Safety Stock Breach</span>
+      <span class="material-symbols-outlined text-[20px] text-amber-500">warning</span>
+    </div>
+    <div class="flex items-baseline justify-between mt-space-sm">
+      <div class="font-tabular-data text-headline-lg font-bold text-on-surface">
+        {{ s.safetyBreach.count | num }} <span class="font-body-md text-body-sm text-on-surface-variant font-normal">SKUs</span>
+      </div>
+      <span class="font-label-code text-[11px] text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full font-medium">Action Required</span>
+    </div>
+    <div
+      class="mt-2 pt-2 bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-1.5 flex items-center justify-between text-body-sm text-on-surface-variant"
+    >
+      <span>{{ s.safetyBreach.stockoutLabel }}</span>
+      <a [queryParams]="{ status: 'low' }" class="text-primary font-semibold hover:underline" routerLink="/admin/inventory">Review POs →</a>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Critical Depletion</span>
+      <span class="material-symbols-outlined text-[20px] text-error">error_circle_rounded</span>
+    </div>
+    <div class="flex items-baseline justify-between mt-space-sm">
+      <div class="font-tabular-data text-headline-lg font-bold text-error">
+        {{ s.critical.count | num }}
+        <span class="font-body-md text-body-sm text-on-surface-variant font-normal">{{ 'SKUs (' + s.critical.shareLabel + ')' }}</span>
+      </div>
+      <span class="font-label-code text-[11px] text-error bg-error-container/60 px-2 py-0.5 rounded-full font-medium"
+        >0 Units Available</span
+      >
+    </div>
+    <div
+      class="mt-2 pt-2 bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-1.5 flex items-center justify-between text-body-sm text-on-surface-variant"
+    >
+      <span>Backordered revenue impacted</span>
+      <span class="font-tabular-data text-error font-medium">{{ s.critical.revenueImpacted | money: { decimals: 0 } }}</span>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">In-Transit Freight</span>
+      <span class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+    </div>
+    <div class="flex items-baseline justify-between mt-space-sm">
+      <div class="font-tabular-data text-headline-lg font-bold text-on-surface">{{ s.inTransit.value | money: { decimals: 0 } }}</div>
+      <span class="font-label-code text-[11px] text-on-primary-container bg-surface-container px-2 py-0.5 rounded-full font-medium">{{
+        s.inTransit.inboundLabel
+      }}</span>
+    </div>
+    <div
+      class="mt-2 pt-2 bg-surface-container-low/60 -mx-space-md -mb-space-md px-space-md py-1.5 flex items-center justify-between text-body-sm text-on-surface-variant"
+    >
+      <span>{{ s.inTransit.nextArrivalLabel }}</span>
+      <span class="font-label-code text-secondary font-medium">{{ s.inTransit.reference }}</span>
+    </div>
+  </div>
+} @else {
+  @for (i of [1, 2, 3, 4]; track i) {
+    <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm h-[132px] animate-pulse"></div>
+  }
+}

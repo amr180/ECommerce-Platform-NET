@@ -1,0 +1,87 @@
+@if (summary(); as s) {
+  <div
+    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow"
+  >
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code uppercase tracking-wider text-on-surface-variant">Pending Fulfillment</span>
+      <span class="material-symbols-outlined text-[20px] text-on-surface-variant p-1 rounded bg-surface-container-low">inventory</span>
+    </div>
+    <div class="mt-space-sm flex items-baseline justify-between">
+      <span class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">{{ s.pendingFulfillment.count | num }}</span>
+      <div
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-code text-[11px]"
+      >
+        <span class="material-symbols-outlined text-[13px]">schedule</span>
+        <span>{{ s.pendingFulfillment.note }}</span>
+      </div>
+    </div>
+    <div class="mt-space-sm h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+      <div [style.width.%]="pct(s.pendingFulfillment.count)" class="h-full bg-primary-container rounded-full"></div>
+    </div>
+  </div>
+  <div
+    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow relative overflow-hidden"
+  >
+    <div class="absolute right-0 top-0 bottom-0 w-1 bg-secondary"></div>
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code uppercase tracking-wider text-secondary">High-Priority Express</span>
+      <span class="material-symbols-outlined text-[20px] text-secondary p-1 rounded bg-secondary-container/40">rocket_launch</span>
+    </div>
+    <div class="mt-space-sm flex items-baseline justify-between">
+      <span class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">{{ s.expressPriority.count | num }}</span>
+      <div
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-code text-[11px] font-semibold"
+      >
+        <span class="material-symbols-outlined text-[13px]">priority_high</span>
+        <span>{{ s.expressPriority.note }}</span>
+      </div>
+    </div>
+    <div class="mt-space-sm h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+      <div [style.width.%]="pct(s.expressPriority.count)" class="h-full bg-secondary rounded-full"></div>
+    </div>
+  </div>
+  <div
+    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow relative overflow-hidden"
+  >
+    <div class="absolute right-0 top-0 bottom-0 w-1 bg-error"></div>
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code uppercase tracking-wider text-error">Fraud Review Flagged</span>
+      <span class="material-symbols-outlined text-[20px] text-error p-1 rounded bg-error-container/40">gshield</span>
+    </div>
+    <div class="mt-space-sm flex items-baseline justify-between">
+      <span class="font-display-lg text-display-lg text-error tracking-tight font-bold">{{ s.fraudReview.count | num }}</span>
+      <div
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-code text-[11px] font-medium"
+      >
+        <span class="material-symbols-outlined text-[13px]">warning</span>
+        <span>{{ s.fraudReview.note }}</span>
+      </div>
+    </div>
+    <div class="mt-space-sm h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+      <div [style.width.%]="pct(s.fraudReview.count)" class="h-full bg-error rounded-full"></div>
+    </div>
+  </div>
+  <div
+    class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow"
+  >
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code uppercase tracking-wider text-on-surface-variant">Ready to Ship</span>
+      <span class="material-symbols-outlined text-[20px] text-on-surface-variant p-1 rounded bg-surface-container-low">local_shipping</span>
+    </div>
+    <div class="mt-space-sm flex items-baseline justify-between">
+      <span class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">{{ s.readyToShip.count | num }}</span>
+      <div
+        class="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-code text-[11px]"
+      >
+        <span>{{ s.readyToShip.note }}</span>
+      </div>
+    </div>
+    <div class="mt-space-sm h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+      <div [style.width.%]="pct(s.readyToShip.count)" class="h-full bg-primary-fixed-dim rounded-full"></div>
+    </div>
+  </div>
+} @else {
+  @for (i of [1, 2, 3, 4]; track i) {
+    <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm h-[116px] animate-pulse"></div>
+  }
+}

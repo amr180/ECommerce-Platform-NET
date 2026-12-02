@@ -1,0 +1,87 @@
+<aside class="lg:col-span-3 bg-surface-container-lowest rounded-1rem p-space-md shadow-sm flex flex-col gap-space-md sticky top-[8.5rem]">
+  <div class="flex items-center justify-between pb-space-xs">
+    <span class="font-title-md text-title-md font-bold text-primary flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[18px]">tune</span> Filters
+    </span>
+    <button (click)="reset.emit()" class="font-label-code text-label-code text-secondary hover:underline" type="button">Reset All</button>
+  </div>
+  <div class="flex flex-col gap-space-xs">
+    <span class="font-label-code text-label-code text-outline uppercase font-bold tracking-wider">Categories</span>
+    <div class="space-y-1">
+      @for (c of facets()?.categories ?? []; track c.slug) {
+        <label class="flex items-center justify-between p-1.5 rounded hover:bg-surface-container-low cursor-pointer">
+          <div class="flex items-center gap-2">
+            <input
+              (change)="toggleCategory.emit(c.slug)"
+              [checked]="selectedCategories().includes(c.slug)"
+              class="rounded text-primary"
+              type="checkbox"
+            />
+            <span class="font-body-md text-body-md text-on-surface">{{ c.name }}</span>
+          </div>
+          <span class="font-tabular-data text-body-sm text-outline">{{ c.count }}</span>
+        </label>
+      }
+    </div>
+  </div>
+  <div class="flex flex-col gap-space-xs pt-space-xs">
+    <div class="flex items-center justify-between">
+      <span class="font-label-code text-label-code text-outline uppercase font-bold tracking-wider">Max Price</span>
+      <span class="font-tabular-data text-body-md font-bold text-primary"> {{ maxPrice() | money: { decimals: 0 } }} </span>
+    </div>
+    <input
+      (change)="maxPriceChange.emit(+$any($event.target).value)"
+      [max]="facets()?.priceRange?.max ?? 0"
+      [min]="facets()?.priceRange?.min ?? 0"
+      [value]="maxPrice()"
+      aria-label="Maximum price"
+      class="w-full accent-primary cursor-pointer"
+      step="10"
+      type="range"
+    />
+    <div class="flex justify-between text-body-sm text-outline font-tabular-data">
+      <span>{{ facets()?.priceRange?.min | money: { decimals: 0 } }}</span>
+      <span>{{ facets()?.priceRange?.max | money: { decimals: 0 } }}</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-space-xs">
+    <div class="flex flex-col">
+      <span class="font-body-md text-body-md font-medium text-primary">In Stock Only</span>
+      <span class="font-body-sm text-body-sm text-outline">Hide backordered SKUs</span>
+    </div>
+    <label class="relative inline-flex items-center cursor-pointer">
+      <input (change)="inStockChange.emit($any($event.target).checked)" [checked]="inStockOnly()" class="sr-only peer" type="checkbox" />
+      <div
+        class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"
+      ></div>
+    </label>
+  </div>
+  <div class="flex flex-col gap-space-xs pt-space-xs">
+    <span class="font-label-code text-label-code text-outline uppercase font-bold tracking-wider">Customer Rating</span>
+    <div class="flex flex-col gap-1 text-body-sm">
+      @for (r of facets()?.ratings ?? []; track r.minRating) {
+        <button
+          (click)="minRatingChange.emit(minRating() === r.minRating ? 0 : r.minRating)"
+          [class]="minRating() === r.minRating ? 'bg-surface-container-low' : ''"
+          class="flex items-center justify-between p-1.5 rounded hover:bg-surface-container-low text-left"
+          type="button"
+        >
+          <span class="flex items-center gap-1 text-secondary">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1">star</span>
+            <span class="text-on-surface font-body-sm ml-1">{{ (r.minRating | num: { decimals: 1 }) + ' & Above' }}</span>
+          </span>
+          <span class="font-tabular-data text-outline">{{ r.count }}</span>
+        </button>
+      }
+    </div>
+  </div>
+  @if (note(); as note) {
+    <div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">verified</span>
+      <div class="flex flex-col text-body-sm">
+        <strong class="text-primary font-title-md">{{ note.title }}</strong>
+        <span class="text-on-surface-variant">{{ note.text }}</span>
+      </div>
+    </div>
+  }
+</aside>

@@ -1,0 +1,129 @@
+@if (hero(); as h) {
+  <section class="relative w-full overflow-hidden bg-primary text-on-primary">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-secondary/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-tertiary-container/30 blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-gutter py-space-xl lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-space-md">
+          <div class="flex flex-wrap items-center gap-space-xs">
+            <span
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary/20 text-secondary-fixed font-label-code text-label-code font-bold tracking-wide"
+            >
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1">bolt</span>
+              {{ h.eyebrow }}
+            </span>
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/20 backdrop-blur-md text-surface-bright font-body-sm text-body-sm"
+            >
+              <span class="flex text-secondary-fixed text-[14px]">
+                <app-stars [size]="16" [value]="h.rating"></app-stars>
+              </span>
+              <span class="font-tabular-data font-bold text-on-primary">{{ (h.rating | num: { decimals: 1 }) + '/5' }}</span>
+              <span class="text-primary-fixed-dim">{{ h.ratingText }}</span>
+            </div>
+          </div>
+          <h1 class="font-display-lg text-display-lg sm:text-[44px] sm:leading-[50px] font-bold text-on-primary tracking-tight max-w-2xl">
+            {{ h.headline }}
+          </h1>
+          <p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-xl">
+            {{ h.description }}
+          </p>
+          <div
+            class="p-space-md rounded-xl bg-surface-container-high/15 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md max-w-xl"
+          >
+            <div class="flex items-baseline gap-space-sm">
+              <span class="font-display-lg text-display-lg font-bold text-secondary-fixed font-tabular-data">{{
+                h.product.price | money
+              }}</span>
+              @if (h.product.compareAtPrice) {
+                <span class="font-headline-md text-headline-md line-through text-outline font-tabular-data">{{
+                  h.product.compareAtPrice | money
+                }}</span>
+              }
+              @if (h.product.compareAtPrice) {
+                <span
+                  class="px-2 py-0.5 rounded bg-error/20 text-error-container font-label-code text-label-code font-bold uppercase tracking-wider"
+                  >{{ 'Save ' + ((h.product.compareAtPrice ?? 0) - h.product.price | money: { decimals: 0 }) }}</span
+                >
+              }
+            </div>
+            @if (h.promoEndsAt) {
+              <div class="flex flex-col items-start sm:items-end">
+                <div class="flex items-center gap-1 text-secondary-fixed text-body-sm font-label-code uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+                  <span>Special Promo Ends In:</span>
+                </div>
+                <div
+                  class="font-tabular-data text-headline-md font-bold text-on-primary flex items-center gap-1.5 mt-0.5"
+                  id="hero-countdown"
+                >
+                  <app-countdown [until]="h.promoEndsAt"></app-countdown>
+                </div>
+              </div>
+            }
+          </div>
+          <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+            <button
+              (click)="buyNow.emit()"
+              class="h-12 px-space-lg bg-secondary text-on-secondary rounded-lg font-headline-md text-title-md hover:bg-secondary-container hover:text-on-secondary-fixed transition-all flex items-center gap-space-xs shadow-lg shadow-secondary/20 active:scale-95"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+              <span>{{ h.ctaLabel }}</span>
+            </button>
+            <a
+              [routerLink]="['/products', h.product.slug]"
+              class="h-12 px-space-md bg-surface-container-high/20 hover:bg-surface-container-high/30 text-on-primary rounded-lg font-title-md text-title-md transition-all flex items-center gap-space-xs"
+            >
+              <span class="material-symbols-outlined text-[20px]"> {{ 'arrow_forward' }} </span>
+              <span>{{ h.secondaryCtaLabel ?? 'View details' }}</span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-space-md text-body-sm text-primary-fixed-dim pt-space-xs">
+            @for (a of h.assurances; track a.text) {
+              <span class="flex items-center gap-1"
+                ><span class="material-symbols-outlined text-secondary-fixed text-[16px]"> {{ a.icon }} </span> {{ a.text }}</span
+              >
+            }
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative">
+          <div class="relative w-full aspect-[4/4] rounded-xl overflow-hidden shadow-2xl bg-surface-container-lowest">
+            <img
+              [alt]="h.product.name"
+              priority
+              [appImg]="h.product.imageUrl"
+              class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 right-4 bg-primary/80 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+              @if (h.stockBadge) {
+                <span class="font-label-code text-label-code text-error-container uppercase font-bold">{{ h.stockBadge }}</span>
+              }
+            </div>
+            <div
+              class="absolute bottom-4 left-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md p-space-sm rounded-lg flex items-center justify-between text-on-surface"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[24px]"> {{ h.callout!.icon }} </span>
+                </div>
+                <div>
+                  <div class="font-title-md text-body-md font-bold text-primary">{{ h.callout!.title }}</div>
+                  <div class="font-label-code text-body-sm text-outline">{{ h.callout!.subtitle }}</div>
+                </div>
+              </div>
+              <span
+                class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-code text-[11px] font-bold"
+                >{{ h.callout!.tag }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="w-full bg-primary h-[420px] animate-pulse"></section>
+}

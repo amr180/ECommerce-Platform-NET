@@ -1,0 +1,36 @@
+<div class="w-full pb-space-xl">
+  <app-finance-header
+    [overview]="overview.value()"
+    [currencies]="config.config()?.supportedCurrencies ?? []"
+    [currency]="currency()"
+    [auditHref]="auditHref()"
+    (currencyChange)="setCurrency($event)"
+    (periodChange)="setPeriod($event)"
+    (schedule)="schedule()"
+  />
+
+  @if (overview.error() ?? statement.error(); as err) {
+    <div class="mb-space-md"><app-error-state [error]="err" (retry)="reload()" /></div>
+  }
+
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mt-space-sm">
+    <app-finance-kpis [overview]="overview.value()" />
+  </div>
+
+  <app-finance-tabs [active]="tab()" [ledgerMode]="overview.value()?.ledgerMode" (select)="setTab($event)" />
+
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md mt-space-md">
+    <app-statement-table [statement]="statement.value()" [csvHref]="csvHref()" />
+    <div class="xl:col-span-4 flex flex-col gap-space-md">
+      <app-trajectory-card [trajectory]="trajectory.value()" />
+      <app-treasury-card [treasury]="treasury.value()" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md mt-space-md">
+    <app-reconciliation-card [data]="reconciliation.value()" (autoMatch)="autoMatch()" />
+    <app-tax-liability-card [data]="tax.value()" />
+  </div>
+
+  <app-closing-banner [overview]="overview.value()" [auditHref]="auditHref()" (lock)="lock()" />
+</div>

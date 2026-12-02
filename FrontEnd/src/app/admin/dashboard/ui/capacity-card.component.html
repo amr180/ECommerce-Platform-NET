@@ -1,0 +1,26 @@
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+  <div class="flex items-center justify-between">
+    <span class="font-title-md text-body-md font-semibold text-on-surface">Warehouse Hub Capacities</span>
+    <span class="font-label-code text-label-code text-on-surface-variant">{{ hubs().length + ' Nodes Linked' }}</span>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md mt-space-sm pt-space-xs">
+    @for (hub of hubs(); track hub.id) {
+      <div class="p-2.5 bg-surface-container-low rounded-lg">
+        <div class="flex items-center justify-between font-label-code text-[11px] mb-1">
+          <span class="font-semibold text-on-surface">{{ hub.name }}</span>
+          <span [class]="hub.saturationPercent >= 85 ? 'text-error' : 'text-secondary'" class="font-bold">
+            {{ (hub.saturationPercent | num) + '% Full' }}
+          </span>
+        </div>
+        <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+          <div
+            [class]="hub.saturationPercent >= 85 ? 'bg-error' : 'bg-secondary'"
+            [style.width.%]="hub.saturationPercent"
+            class="h-full rounded-full"
+          ></div>
+        </div>
+        <span class="font-label-code text-[10px] text-on-surface-variant mt-1 block">{{ hub.note }}</span>
+      </div>
+    }
+  </div>
+</div>

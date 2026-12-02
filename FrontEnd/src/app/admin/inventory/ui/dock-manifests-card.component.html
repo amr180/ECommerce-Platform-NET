@@ -1,0 +1,40 @@
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+  <div class="flex items-center justify-between pb-space-xs">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary text-[20px]">conveyor_belt</span>
+      <h2 class="font-title-md text-title-md text-on-surface font-bold">Dock Manifests</h2>
+    </div>
+    <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+  </div>
+  <div class="flex flex-col gap-space-xs my-space-xs">
+    @for (s of visible(); track s.id) {
+      <div class="p-space-xs rounded-lg bg-surface-container-low flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-secondary">
+            {{ s.status === 'unloading' ? 'check_circle' : 'schedule' }}
+          </span>
+          <div class="truncate">
+            <div class="font-label-code text-[11px] font-bold text-on-surface truncate">{{ s.reference + ' (' + s.supplier + ')' }}</div>
+            <div class="font-body-sm text-[11px] text-on-surface-variant">{{ s.location + ' • ' + s.detail }}</div>
+          </div>
+        </div>
+        <span
+          [class]="
+            s.status === 'unloading' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant'
+          "
+          class="font-label-code px-1.5 py-0.5 rounded font-semibold shrink-0"
+        >
+          {{ s.statusLabel }}
+        </span>
+      </div>
+    }
+  </div>
+  <button
+    (click)="expanded.set(!expanded())"
+    class="w-full py-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface font-label-code text-[11px] uppercase font-semibold rounded-lg transition-colors flex items-center justify-center gap-1"
+    type="button"
+  >
+    <span> {{ expanded() ? 'Show fewer' : 'View Inbound Receiver Log (' + board().activeCount + ' active)' }} </span>
+    <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+  </button>
+</div>

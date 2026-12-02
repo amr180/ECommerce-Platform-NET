@@ -1,0 +1,37 @@
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+  <div class="flex items-center justify-between pb-space-sm border-b border-surface-container-low">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-[20px] text-error">warning</span>
+      <h2 class="font-title-md text-title-md text-on-surface">Depletion Warnings</h2>
+    </div>
+    <span class="font-label-code text-[11px] bg-error-container text-error px-2 py-0.5 rounded-full font-semibold">{{
+      alerts().length + ' Actionable'
+    }}</span>
+  </div>
+  <div class="flex flex-col gap-space-sm mt-space-sm">
+    @for (a of alerts(); track a.id) {
+      <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-outline"> {{ a.icon }} </span>
+          </div>
+          <div class="min-w-0">
+            <h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">{{ a.name }}</h4>
+            <div class="flex items-center gap-2 font-label-code text-[11px] text-on-surface-variant">
+              <span class="text-error font-bold">{{ a.remaining + ' remaining' }}</span>
+              <span>•</span>
+              <span>{{ a.leadTimeLabel }}</span>
+            </div>
+          </div>
+        </div>
+        <button
+          (click)="reorder.emit(a.id)"
+          class="px-2.5 py-1 bg-primary text-on-primary hover:bg-primary-container font-label-code text-[11px] rounded font-medium shrink-0 transition-colors"
+          type="button"
+        >
+          + Reorder
+        </button>
+      </div>
+    }
+  </div>
+</div>

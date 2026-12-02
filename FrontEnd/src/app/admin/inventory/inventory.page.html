@@ -1,0 +1,51 @@
+<div class="w-full pb-space-xl">
+  <app-inventory-header (importCsv)="openCsvPicker()" (transfer)="transfer()" (purchaseOrder)="purchaseOrder()" />
+  <input #csv type="file" accept=".csv,text/csv" class="hidden" (change)="importCsv($event)" />
+
+  @if (list.error() ?? summary.error(); as err) {
+    <div class="my-space-sm"><app-error-state [error]="err" (retry)="reload()" /></div>
+  }
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md my-space-sm">
+    <app-inventory-kpis [summary]="summary.value()" />
+  </div>
+
+  <app-inventory-filters
+    [data]="list.value()"
+    [query]="q() ?? ''"
+    [hubId]="hubId() ?? ''"
+    [classId]="classId() ?? ''"
+    [status]="status()"
+    [exportHref]="exportHref()"
+    (search)="search($event)"
+    (hubChange)="setHub($event)"
+    (classChange)="setClass($event)"
+    (statusChange)="setStatus($event)"
+  />
+
+  @if (selected().size > 0) {
+    <app-inventory-bulk-bar [count]="selected().size" (safety)="adjustSafety()" (groupPo)="purchaseOrder()" (transfer)="transfer()" />
+  }
+
+  <app-inventory-table
+    [items]="list.value()?.items ?? []"
+    [total]="list.value()?.total ?? 0"
+    [page]="pageNumber()"
+    [pageSize]="pageSize()"
+    [selected]="selected()"
+    (toggle)="toggle($event)"
+    (toggleAll)="toggleAll($event)"
+    (pageChange)="setPage($event)"
+    (pageSizeChange)="setPageSize($event)"
+    (rowAction)="rowAction($event)"
+  />
+
+  @if (hubs.value(); as network) {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md mt-space-md">
+      <app-hub-network-card [network]="network" />
+      @if (inbound.value(); as board) {
+        <app-dock-manifests-card [board]="board" />
+      }
+    </div>
+  }
+</div>

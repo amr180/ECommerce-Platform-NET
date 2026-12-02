@@ -1,0 +1,50 @@
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md py-space-md">
+  <div class="flex flex-col gap-space-xs">
+    <div class="flex items-center gap-space-sm">
+      <span
+        class="font-label-code text-label-code text-secondary font-semibold uppercase tracking-wider bg-secondary-fixed/20 px-space-xs py-0.5 rounded-DEFAULT flex items-center gap-1.5"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+        {{ status()?.cluster?.label ?? '…' }}
+      </span>
+      <span class="text-outline-variant font-label-code text-label-code">•</span>
+      <span class="font-label-code text-label-code text-on-surface-variant flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px] text-secondary">verified</span>
+        {{ status()?.cluster?.detail }}
+      </span>
+    </div>
+    <div class="flex items-center gap-space-sm">
+      <h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Performance & Order Velocity</h1>
+      <span class="font-label-code text-label-code bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">{{
+        status()?.timezone
+      }}</span>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-space-sm">
+    <div class="flex items-center bg-surface-container-lowest px-space-sm py-1.5 rounded-lg shadow-sm gap-space-xs text-on-surface">
+      <span class="material-symbols-outlined text-[18px] text-outline">calendar_today</span>
+      <span class="font-body-md text-body-md font-medium">{{ overview()?.rangeLabel }}</span>
+      <span class="font-label-code text-[11px] text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded">{{
+        overview()?.comparedToLabel
+      }}</span>
+      <span class="material-symbols-outlined text-[16px] text-outline cursor-pointer">arrow_drop_down</span>
+    </div>
+    <a
+      [href]="exportHref()"
+      class="flex items-center gap-space-xs px-space-md py-1.5 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface rounded-lg shadow-sm font-body-md text-body-md transition-colors"
+      download=""
+    >
+      <span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+      <span>Export CSV</span>
+    </a>
+    <div class="relative inline-flex">
+      <a
+        class="flex items-center gap-space-xs px-space-md py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg shadow-sm font-body-md text-body-md font-medium transition-colors"
+        routerLink="/admin/inventory"
+      >
+        <span class="material-symbols-outlined text-[18px] text-secondary-fixed">add_box</span>
+        <span>Create Order / PO</span>
+      </a>
+    </div>
+  </div>
+</div>

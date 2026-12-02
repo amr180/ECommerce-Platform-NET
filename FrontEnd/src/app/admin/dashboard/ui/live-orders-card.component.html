@@ -1,0 +1,72 @@
+<div class="xl:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col">
+  <div class="flex items-center justify-between pb-space-sm">
+    <div>
+      <h2 class="font-title-md text-title-md text-on-surface">Live Orders Feed</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Real-time incoming customer transactions</p>
+    </div>
+    <div class="flex items-center gap-space-xs">
+      <button class="p-1 hover:bg-surface-container-low rounded text-on-surface-variant" type="button">
+        <span class="material-symbols-outlined text-[18px]">filter_list</span>
+      </button>
+      <a class="font-label-code text-label-code text-primary hover:underline font-semibold ml-2" routerLink="/admin/orders">{{
+        'View all (' + (total() | num) + ') →'
+      }}</a>
+    </div>
+  </div>
+  @if (orders().length) {
+    <div class="overflow-x-auto mt-space-sm">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-surface-container-low/70 text-on-surface-variant font-label-code text-[11px] uppercase tracking-wider">
+            <th class="py-2.5 px-3 rounded-l-lg">Order ID</th>
+            <th class="py-2.5 px-3">Customer</th>
+            <th class="py-2.5 px-3">Gateway</th>
+            <th class="py-2.5 px-3">Status</th>
+            <th class="py-2.5 px-3 text-right">Total</th>
+            <th class="py-2.5 px-3 text-right rounded-r-lg">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-surface-container-low">
+          @for (o of orders(); track o.id) {
+            <tr [class]="o.status === 'on_hold' ? 'bg-error-container/20' : ''" class="hover:bg-surface-container-low/40 transition-colors">
+              <td class="py-2.5 px-3 font-tabular-data text-label-code font-semibold text-primary">{{ o.number }}</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-2">
+                  <app-avatar [name]="o.customer.name" [src]="o.customer.avatarUrl" class="w-6 h-6"></app-avatar>
+                  <div class="min-w-0">
+                    <span class="font-body-sm text-body-sm font-medium text-on-surface block truncate">{{ o.customer.name }}</span>
+                    <span class="font-label-code text-[10px] text-on-surface-variant">{{
+                      o.itemCount + (o.itemCount === 1 ? ' item' : ' items') + ' • ' + o.destination.city + ', ' + o.destination.countryCode
+                    }}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-label-code text-[11px] text-on-surface-variant">
+                <span class="flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-secondary"></span> {{ o.payment.gatewayLabel }}
+                </span>
+              </td>
+              <td class="py-2.5 px-3">
+                <app-badge [tone]="orderTone(o.status)">{{ o.statusLabel }}</app-badge>
+              </td>
+              <td class="py-2.5 px-3 text-right font-tabular-data text-[13px] font-bold text-on-surface">{{ o.total | money }}</td>
+              <td class="py-2.5 px-3 text-right">
+                <a
+                  [queryParams]="{ q: o.number }"
+                  class="p-1 hover:bg-surface-container text-on-surface-variant hover:text-primary rounded transition-colors"
+                  routerLink="/admin/orders"
+                >
+                  <span class="material-symbols-outlined text-[18px]">
+                    {{ o.status === 'on_hold' ? 'gpp_maybe' : o.status === 'ready_to_pack' ? 'print' : 'visibility' }}
+                  </span>
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <app-empty-state icon="receipt_long" title="No recent orders" />
+  }
+</div>

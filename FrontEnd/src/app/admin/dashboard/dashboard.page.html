@@ -1,0 +1,26 @@
+<div class="flex flex-col w-full pb-space-xl">
+  <app-dashboard-header [status]="status.value()" [overview]="overview.value()" [exportHref]="exportHref()" />
+
+  @if (failed(); as err) {
+    <div class="mt-space-md">
+      <app-error-state [error]="err" (retry)="reloadAll()" />
+    </div>
+  }
+
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mt-space-sm">
+    <app-kpi-cards [overview]="overview.value()" />
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md mt-space-md">
+    <app-revenue-card [series]="revenue.value()" [range]="range()" (rangeChange)="range.set($event)" />
+    <app-funnel-card [overview]="overview.value()" />
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md mt-space-md">
+    <app-live-orders-card [orders]="orders.value()?.items ?? []" [total]="orders.value()?.total ?? 0" />
+    <div class="xl:col-span-5 flex flex-col gap-space-md">
+      <app-depletion-card [alerts]="alerts.value() ?? []" (reorder)="reorder($event)" />
+      <app-capacity-card [hubs]="hubs.value()?.hubs ?? []" />
+    </div>
+  </div>
+</div>

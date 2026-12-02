@@ -1,0 +1,135 @@
+<div class="bg-surface-container-lowest rounded-xl shadow-sm mt-space-sm overflow-hidden flex flex-col">
+  @if (items().length) {
+    <div class="overflow-x-auto w-full">
+      <table class="w-full text-left border-collapse min-w-[1100px]">
+        <thead>
+          <tr class="bg-surface-container-low text-on-surface-variant font-label-code text-[11px] uppercase tracking-wider select-none">
+            <th class="w-10 px-space-md py-space-sm text-center">
+              <input
+                (change)="toggleAll.emit($any($event.target).checked)"
+                [checked]="allSelected()"
+                aria-label="Select all"
+                class="rounded cursor-pointer accent-primary"
+                type="checkbox"
+              />
+            </th>
+            <th class="py-space-sm px-space-sm">Product Detail & SKU</th>
+            <th class="py-space-sm px-space-sm">Warehouse Allocation</th>
+            <th class="py-space-sm px-space-sm">Stock Level & Health</th>
+            <th class="py-space-sm px-space-sm text-right">Committed</th>
+            <th class="py-space-sm px-space-sm text-right">Safety Min</th>
+            <th class="py-space-sm px-space-sm text-right">Unit Cost / MSRP</th>
+            <th class="py-space-sm px-space-sm text-center">State</th>
+            <th class="py-space-sm px-space-md text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-surface-container-low text-body-md text-on-surface">
+          @for (it of items(); track it.id) {
+            <tr [class]="'hover:bg-surface-container-low/40 transition-colors ' + rowTint(it)">
+              <td class="px-space-md py-space-sm text-center">
+                <input
+                  (change)="toggle.emit(it.id)"
+                  [attr.aria-label]="'Select ' + it.sku"
+                  [checked]="selected().has(it.id)"
+                  class="rounded cursor-pointer accent-primary"
+                  type="checkbox"
+                />
+              </td>
+              <td class="py-space-sm px-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container shrink-0 flex items-center justify-center">
+                    <img [alt]="it.name" [appImg]="it.imageUrl" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title-md text-body-md font-bold text-on-surface truncate">{{ it.name }}</span>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span class="font-tabular-data text-[11px] text-on-surface-variant bg-surface-container px-1 py-0.2 rounded">{{
+                        it.sku
+                      }}</span>
+                      <span class="font-body-sm text-[11px] text-outline">• {{ it.category }}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-space-sm px-space-sm font-label-code text-[11px]">
+                <div class="flex flex-col gap-0.5">
+                  @for (a of it.allocations; track a.hubId) {
+                    <div class="flex items-center justify-between text-on-surface">
+                      <span class="text-on-surface-variant">{{ a.hubName + ':' }}</span>
+                      <strong class="font-tabular-data">{{ (a.units | num) + ' units' }}</strong>
+                    </div>
+                  }
+                </div>
+              </td>
+              <td class="py-space-sm px-space-sm">
+                <div class="flex flex-col gap-1 w-44">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-tabular-data text-body-md font-bold text-on-surface"
+                      >{{ it.available | num }} <span class="font-normal text-body-sm text-on-surface-variant">avail</span></span
+                    >
+                    <span [class]="healthText(it)" class="font-label-code text-[10px] font-semibold"> {{ it.healthLabel }} </span>
+                  </div>
+                  <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                    <div [class]="healthBar(it)" [style.width.%]="it.healthPercent" class="h-full rounded-full"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-space-sm px-space-sm text-right font-tabular-data text-body-md text-on-surface-variant">
+                {{ it.committed | num }}
+              </td>
+              <td class="py-space-sm px-space-sm text-right font-tabular-data text-body-md">{{ it.safetyMin | num }}</td>
+              <td class="py-space-sm px-space-sm text-right">
+                <div class="font-tabular-data text-body-md font-semibold text-on-surface">{{ it.unitCost | money }}</div>
+                <div class="font-tabular-data text-[11px] text-secondary font-medium">
+                  {{ (it.msrp | money) + ' (' + (it.marginPercent | num) + '% mrg)' }}
+                </div>
+              </td>
+              <td class="py-space-sm px-space-sm text-center">
+                <app-badge [tone]="stateTone(it)"
+                  ><span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span> {{ it.state.label }}</app-badge
+                >
+              </td>
+              <td class="py-space-sm px-space-md text-right">
+                <div class="flex items-center justify-end gap-1">
+                  @for (a of it.actions; track a) {
+                    <button
+                      (click)="rowAction.emit({ item: it, code: a })"
+                      [title]="actionMeta[a].title"
+                      class="p-1 hover:bg-surface-container rounded text-on-surface-variant hover:text-on-surface"
+                      type="button"
+                    >
+                      <span class="material-symbols-outlined text-[16px]"> {{ actionMeta[a].icon }} </span>
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <app-empty-state icon="inventory_2" title="No SKUs match these filters" />
+  }
+  <div class="px-space-md py-space-sm bg-surface-container-lowest flex flex-wrap items-center justify-between gap-space-md">
+    <div class="flex items-center gap-space-md font-body-sm text-on-surface-variant">
+      <span
+        >Displaying <strong class="text-on-surface font-semibold font-tabular-data">{{ rangeLabel() }}</strong> of
+        <strong class="text-on-surface font-semibold font-tabular-data">{{ total() | num }}</strong> SKUs</span
+      >
+      <div class="h-4 w-px bg-surface-container"></div>
+      <div class="flex items-center gap-1">
+        <span>Rows per page:</span>
+        <select
+          (change)="pageSizeChange.emit(+$any($event.target).value)"
+          class="bg-surface-container-low px-1.5 py-0.5 rounded text-on-surface font-medium outline-none"
+        >
+          @for (s of [10, 25, 50, 100]; track s) {
+            <option [selected]="s === pageSize()" [value]="s">{{ s }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <app-paginator (pageChange)="pageChange.emit($event)" [page]="page()" [pageSize]="pageSize()" [total]="total()"></app-paginator>
+  </div>
+</div>
