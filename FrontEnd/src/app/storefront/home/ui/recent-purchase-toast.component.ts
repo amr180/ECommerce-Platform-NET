@@ -10,7 +10,7 @@ import { RelativeTimePipe } from '@shared/pipes/relative-time.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (current(); as p) {
-      <aside class="fixed bottom-6 left-6 z-40 max-w-xs bg-primary/95 backdrop-blur-md text-on-primary px-space-md py-space-sm rounded-xl shadow-xl flex items-start gap-space-sm" role="status">
+      <aside class="fixed bottom-6 left-6 z-40 max-w-xs bg-primary/95 backdrop-blur-md text-on-primary px-space-md py-space-sm rounded-2xl shadow-xl flex items-start gap-space-sm" role="status">
         <div class="flex-1 min-w-0">
           <div class="font-title-md text-body-md font-semibold">🔥 {{ p.buyerLabel }}</div>
           <div class="font-body-sm text-primary-fixed-dim truncate">Purchased {{ p.productName }}</div>

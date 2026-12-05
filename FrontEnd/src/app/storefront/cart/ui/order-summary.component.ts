@@ -13,7 +13,7 @@ import { StarsComponent } from '@shared/ui';
   template: `
     @let c = cart();
     <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-space-md self-start">
-      <div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+      <div class="bg-surface-container-lowest rounded-2xl shadow-md overflow-hidden">
         <div class="bg-primary text-on-primary px-space-md py-space-sm flex items-center justify-between">
           <h2 class="font-title-md text-title-md font-bold flex items-center gap-space-xs"><span class="material-symbols-outlined text-[22px]">receipt_long</span> Order Summary</h2>
           <span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-code text-[11px] font-bold">{{ c.itemCount }} {{ c.itemCount === 1 ? 'Item' : 'Items' }}</span>
@@ -44,7 +44,7 @@ import { StarsComponent } from '@shared/ui';
               <div class="font-label-code text-[10px] text-on-surface-variant">{{ c.currency }}</div>
             </div>
           </div>
-          <button type="button" class="mt-space-sm w-full h-12 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-headline-md text-title-md font-bold flex items-center justify-center gap-space-xs disabled:opacity-50 transition-colors" [disabled]="disabled() || busy()" (click)="placeOrder.emit()">
+          <button type="button" class="mt-space-sm w-full h-12 rounded-2xl bg-primary text-on-primary hover:bg-primary-container font-headline-md text-title-md font-bold flex items-center justify-center gap-space-xs disabled:opacity-50 transition-colors" [disabled]="disabled() || busy()" (click)="placeOrder.emit()">
             <span class="material-symbols-outlined text-[20px]">lock</span> {{ busy() ? 'Processing…' : 'Place Order — ' }}{{ busy() ? '' : (c.total | money) }}
           </button>
           @if (c.deliveryEstimate) {
@@ -53,19 +53,19 @@ import { StarsComponent } from '@shared/ui';
           @if (config.config()?.assurances?.length) {
             <div class="grid grid-cols-3 gap-space-xs mt-space-xs">
               @for (a of (config.config()?.assurances ?? []).slice(0, 3); track a.title) {
-                <div class="rounded-lg bg-surface-container-low p-space-xs text-center"><span class="material-symbols-outlined text-[20px] text-primary">{{ a.icon }}</span><div class="font-label-code text-[10px] text-on-surface font-semibold leading-tight">{{ a.title }}</div></div>
+                <div class="rounded-2xl bg-surface-container-low p-space-xs text-center"><span class="material-symbols-outlined text-[20px] text-primary">{{ a.icon }}</span><div class="font-label-code text-[10px] text-on-surface font-semibold leading-tight">{{ a.title }}</div></div>
               }
             </div>
           }
           @if (c.review; as r) {
-            <div class="mt-space-xs p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+            <div class="mt-space-xs p-space-sm rounded-2xl bg-surface-container-low flex items-start gap-space-sm">
               <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-code text-[11px] font-semibold shrink-0">{{ r.initials }}</span>
               <div><div class="flex items-center gap-1 text-secondary"><app-stars [value]="r.rating" [size]="14" /> <span class="font-label-code text-[11px] text-on-surface-variant">{{ r.label }}</span></div><div class="font-body-sm italic text-on-surface-variant">“{{ r.quote }}”</div></div>
             </div>
           }
         </div>
       </div>
-      <a routerLink="/orders/track" class="bg-surface-container-lowest p-space-sm px-space-md rounded-xl shadow-sm flex items-center justify-between font-body-sm text-on-surface-variant hover:bg-surface-container-low"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">support_agent</span> Need checkout assistance?</span><span class="text-secondary font-semibold flex items-center">Track an order <span class="material-symbols-outlined text-[16px]">chevron_right</span></span></a>
+      <a routerLink="/orders/track" class="bg-surface-container-lowest p-space-sm px-space-md rounded-2xl shadow-sm flex items-center justify-between font-body-sm text-on-surface-variant hover:bg-surface-container-low"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">support_agent</span> Need checkout assistance?</span><span class="text-secondary font-semibold flex items-center">Track an order <span class="material-symbols-outlined text-[16px]">chevron_right</span></span></a>
     </div>
   `,
 })

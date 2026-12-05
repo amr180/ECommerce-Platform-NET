@@ -12,7 +12,7 @@
               {{ d.title }}
             </h2>
           </div>
-          <div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-1.5 rounded-lg text-on-surface font-body-sm">
+          <div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-1.5 rounded-xl text-on-surface font-body-sm">
             <span class="material-symbols-outlined text-secondary text-[18px]">av_timer</span>
             @if (d.nextBatchAt) {
               <span
@@ -26,10 +26,10 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
           @for (it of d.items; track it.product.id) {
             <div
-              class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow"
+              class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow"
             >
               <div>
-                <div class="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-surface-container-low mb-space-sm">
+                <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-low mb-space-sm">
                   <img
                     [alt]="it.product.name"
                     [appImg]="it.product.imageUrl"
@@ -67,7 +67,7 @@
                 </div>
                 <button
                   (click)="claim.emit(it.product)"
-                  class="w-full mt-space-sm h-9 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-body-md text-body-md font-medium transition-colors flex items-center justify-center gap-1.5"
+                  class="w-full mt-space-sm h-9 bg-primary text-on-primary hover:bg-primary-container rounded-xl font-body-md text-body-md font-medium transition-colors flex items-center justify-center gap-1.5"
                   type="button"
                 >
                   <span class="material-symbols-outlined text-[16px]">shopping_bag</span>

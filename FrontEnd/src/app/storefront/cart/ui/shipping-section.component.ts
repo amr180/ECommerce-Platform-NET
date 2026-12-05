@@ -3,7 +3,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Cart } from '@core/models';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
 
-const FIELD = 'h-10 w-full px-space-sm rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-1 focus:ring-primary';
+const FIELD = 'h-10 w-full px-space-sm rounded-xl bg-surface-container-low text-on-surface focus:outline-none focus:ring-1 focus:ring-primary';
 
 @Component({
   selector: 'app-shipping-section',
@@ -11,13 +11,13 @@ const FIELD = 'h-10 w-full px-space-sm rounded-lg bg-surface-container-low text-
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+    <div class="bg-surface-container-lowest p-space-md rounded-3xl shadow-sm flex flex-col gap-space-md">
       <div class="flex flex-wrap items-center justify-between gap-space-xs">
         <h2 class="font-title-md text-title-md font-bold text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[22px]">local_shipping</span> Shipping Address</h2>
         @if (cart().savedAddresses.length) {
           <label class="flex items-center gap-space-xs font-body-sm text-on-surface-variant">
             Saved addresses:
-            <select class="h-8 px-space-xs rounded-lg bg-surface-container-low text-on-surface" (change)="pickSaved.emit($any($event.target).value)">
+            <select class="h-8 px-space-xs rounded-xl bg-surface-container-low text-on-surface" (change)="pickSaved.emit($any($event.target).value)">
               <option value="">Choose…</option>
               @for (a of cart().savedAddresses; track a.id) {
                 <option [value]="a.id">{{ a.label ?? a.line1 }}</option>
@@ -42,7 +42,7 @@ const FIELD = 'h-10 w-full px-space-sm rounded-lg bg-surface-container-low text-
         <span class="font-body-sm text-body-sm text-on-surface-variant">Select Fulfillment Tier:</span>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm" role="radiogroup">
           @for (m of cart().shippingMethods; track m.code) {
-            <label class="p-space-sm rounded-xl cursor-pointer flex flex-col gap-1 transition-colors" [class]="m.code === cart().selectedShippingMethod ? 'bg-primary-fixed ring-2 ring-primary' : 'bg-surface-container-low hover:bg-surface-container'">
+            <label class="p-space-sm rounded-2xl cursor-pointer flex flex-col gap-1 transition-colors" [class]="m.code === cart().selectedShippingMethod ? 'bg-primary-fixed ring-2 ring-primary' : 'bg-surface-container-low hover:bg-surface-container'">
               <div class="flex items-center justify-between gap-space-xs">
                 <span class="flex items-center gap-space-xs font-title-md text-body-md font-bold text-primary">
                   <input type="radio" name="shipping" class="accent-primary" [checked]="m.code === cart().selectedShippingMethod" (change)="selectMethod.emit(m.code)" /> {{ m.name }}

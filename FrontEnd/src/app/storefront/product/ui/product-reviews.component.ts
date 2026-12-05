@@ -17,14 +17,14 @@ import { AvatarComponent, EmptyStateComponent, SkeletonComponent, StarsComponent
             <span class="font-label-code text-label-code text-secondary font-bold uppercase tracking-wider">Independent Community Validation</span>
             <h2 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight mt-1">Real Reviews from Verified Buyers</h2>
           </div>
-          <button type="button" class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest shadow-sm text-primary font-body-md font-medium hover:bg-surface-container-low flex items-center gap-space-xs" (click)="write.emit()">
+          <button type="button" class="px-space-md py-space-xs rounded-xl bg-surface-container-lowest shadow-sm text-primary font-body-md font-medium hover:bg-surface-container-low flex items-center gap-space-xs" (click)="write.emit()">
             <span class="material-symbols-outlined text-[18px]">rate_review</span> Write a Review
           </button>
         </div>
 
         @if (summary(); as s) {
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-            <div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm self-start">
+            <div class="lg:col-span-4 bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-sm self-start">
               <div class="flex items-center gap-space-sm">
                 <span class="font-display-lg text-display-lg font-bold text-primary font-tabular-data">{{ s.average | num: { decimals: 1 } }}</span>
                 <app-stars class="text-amber-500" [value]="s.average" [size]="20" />
@@ -43,7 +43,7 @@ import { AvatarComponent, EmptyStateComponent, SkeletonComponent, StarsComponent
             </div>
             <div class="lg:col-span-8 flex flex-col gap-space-md">
               @for (r of s.items; track r.id) {
-                <article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-xs">
+                <article class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <app-stars class="text-amber-500" [value]="r.rating" [size]="16" />
                     <span class="font-body-sm text-on-surface-variant">{{ r.createdAt | timeAgo }}</span>

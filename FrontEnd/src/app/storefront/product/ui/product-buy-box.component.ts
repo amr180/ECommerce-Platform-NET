@@ -55,7 +55,7 @@ const WALLET_LABELS: Record<string, string> = { apple_pay: 'Apple Pay', google_p
           <span class="font-label-code text-label-code font-bold uppercase tracking-wider" [class]="p.inStock ? 'text-secondary' : 'text-error'">{{ p.inStock ? 'In Stock' : 'Out of stock' }}</span>
         </div>
         @if (p.demandNotice; as d) {
-          <div class="p-space-sm rounded-lg bg-surface-container-high flex items-start gap-space-xs text-on-surface">
+          <div class="p-space-sm rounded-xl bg-surface-container-high flex items-start gap-space-xs text-on-surface">
             <span class="material-symbols-outlined text-error text-[20px] animate-pulse">crisis_alert</span>
             <div class="flex flex-col text-body-sm">
               <span class="font-bold text-primary">{{ d.title }}</span>
@@ -79,7 +79,7 @@ const WALLET_LABELS: Record<string, string> = { apple_pay: 'Apple Pay', google_p
             @for (v of p.variants; track v.id) {
               <button
                 type="button"
-                class="relative p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-xs text-left transition-all disabled:opacity-40"
+                class="relative p-space-sm rounded-2xl bg-surface-container-lowest shadow-sm flex items-center gap-space-xs text-left transition-all disabled:opacity-40"
                 [class]="v.id === selectedVariant()?.id ? 'ring-2 ring-primary' : 'opacity-80 hover:opacity-100'"
                 [disabled]="v.stockQty <= 0"
                 (click)="variantId.set(v.id)"
@@ -103,7 +103,7 @@ const WALLET_LABELS: Record<string, string> = { apple_pay: 'Apple Pay', google_p
             <span class="font-title-md text-primary font-bold flex items-center gap-1 text-body-md"><span class="material-symbols-outlined text-secondary text-[18px]">add_box</span> {{ b.title }}</span>
             <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-code text-label-code font-bold">Save {{ b.savePercent }}%</span>
           </div>
-          <label class="flex items-start gap-space-sm cursor-pointer p-space-xs rounded-lg hover:bg-surface-container-lowest/70 transition-colors">
+          <label class="flex items-start gap-space-sm cursor-pointer p-space-xs rounded-xl hover:bg-surface-container-lowest/70 transition-colors">
             <input type="checkbox" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary" [checked]="withBundle()" (change)="withBundle.set($any($event.target).checked)" />
             <div class="flex flex-col">
               <div class="flex items-baseline gap-2 flex-wrap">
@@ -119,7 +119,7 @@ const WALLET_LABELS: Record<string, string> = { apple_pay: 'Apple Pay', google_p
       <div class="flex flex-col gap-space-sm pt-1">
         <button
           type="button"
-          class="w-full py-3.5 px-space-lg rounded-xl bg-primary hover:bg-primary-container text-on-primary font-headline-md text-headline-md tracking-normal font-bold shadow-md hover:shadow-xl transition-all transform active:scale-[0.98] flex items-center justify-center gap-space-sm disabled:opacity-50"
+          class="w-full py-3.5 px-space-lg rounded-2xl bg-primary hover:bg-primary-container text-on-primary font-headline-md text-headline-md tracking-normal font-bold shadow-md hover:shadow-xl transition-all transform active:scale-[0.98] flex items-center justify-center gap-space-sm disabled:opacity-50"
           [disabled]="!p.inStock || busy()"
           (click)="buy(false)"
         >
@@ -135,7 +135,7 @@ const WALLET_LABELS: Record<string, string> = { apple_pay: 'Apple Pay', google_p
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               @for (w of p.expressWallets; track w) {
-                <button type="button" class="h-10 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-sm flex items-center justify-center transition-colors font-title-md text-[13px] font-semibold disabled:opacity-50" [disabled]="!p.inStock || busy()" (click)="buy(true)">{{ walletLabel(w) }}</button>
+                <button type="button" class="h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-sm flex items-center justify-center transition-colors font-title-md text-[13px] font-semibold disabled:opacity-50" [disabled]="!p.inStock || busy()" (click)="buy(true)">{{ walletLabel(w) }}</button>
               }
             </div>
           </div>
@@ -144,7 +144,7 @@ const WALLET_LABELS: Record<string, string> = { apple_pay: 'Apple Pay', google_p
 
       <div class="flex flex-col gap-space-xs pt-space-xs">
         @for (pol of p.policies; track pol.title) {
-          <details class="group rounded-xl bg-surface-container-lowest shadow-sm p-space-sm">
+          <details class="group rounded-2xl bg-surface-container-lowest shadow-sm p-space-sm">
             <summary class="flex items-center justify-between cursor-pointer list-none text-primary font-title-md text-body-md font-semibold">
               <span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[20px]">{{ pol.icon }}</span> {{ pol.title }}</span>
               <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180">expand_more</span>

@@ -8,7 +8,7 @@
       </div>
       <div class="space-y-space-sm" id="faq-container">
         @for (f of faqs(); track f.id) {
-          <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm">
             <button
               (click)="toggle(f.id)"
               [attr.aria-expanded]="openId() === f.id"

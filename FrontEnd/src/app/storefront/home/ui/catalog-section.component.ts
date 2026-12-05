@@ -78,7 +78,7 @@ export interface CatalogFilterState {
               @if (error()) {
                 <div class="flex flex-col items-center gap-space-xs py-space-md text-on-surface-variant">
                   <span>We could not load more products.</span>
-                  <button type="button" class="h-9 px-space-md rounded-1rem bg-primary text-on-primary font-body-md font-medium" (click)="retry.emit()">Try again</button>
+                  <button type="button" class="h-9 px-space-md rounded-2xl bg-primary text-on-primary font-body-md font-medium" (click)="retry.emit()">Try again</button>
                 </div>
               } @else if (hasMore() && !loadingMore()) {
                 <!-- sentinel: re-created after every page so it fires again while the list is still short -->

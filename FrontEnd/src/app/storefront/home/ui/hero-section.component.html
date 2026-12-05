@@ -29,7 +29,7 @@
             {{ h.description }}
           </p>
           <div
-            class="p-space-md rounded-xl bg-surface-container-high/15 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md max-w-xl"
+            class="p-space-md rounded-2xl bg-surface-container-high/15 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md max-w-xl"
           >
             <div class="flex items-baseline gap-space-sm">
               <span class="font-display-lg text-display-lg font-bold text-secondary-fixed font-tabular-data">{{
@@ -65,7 +65,7 @@
           <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
             <button
               (click)="buyNow.emit()"
-              class="h-12 px-space-lg bg-secondary text-on-secondary rounded-lg font-headline-md text-title-md hover:bg-secondary-container hover:text-on-secondary-fixed transition-all flex items-center gap-space-xs shadow-lg shadow-secondary/20 active:scale-95"
+              class="h-12 px-space-lg bg-secondary text-on-secondary rounded-xl font-headline-md text-title-md hover:bg-secondary-container hover:text-on-secondary-fixed transition-all flex items-center gap-space-xs shadow-lg shadow-secondary/20 active:scale-95"
               type="button"
             >
               <span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
@@ -88,7 +88,7 @@
           </div>
         </div>
         <div class="lg:col-span-5 relative">
-          <div class="relative w-full aspect-[4/4] rounded-xl overflow-hidden shadow-2xl bg-surface-container-lowest">
+          <div class="relative w-full aspect-[4/4] rounded-2xl overflow-hidden shadow-2xl bg-surface-container-lowest">
             <img
               [alt]="h.product.name"
               priority
@@ -96,7 +96,7 @@
               class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
-            <div class="absolute top-4 right-4 bg-primary/80 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-2">
+            <div class="absolute top-4 right-4 bg-primary/80 backdrop-blur-md px-3 py-1.5 rounded-xl flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
               @if (h.stockBadge) {
                 <span class="font-label-code text-label-code text-error-container uppercase font-bold">{{ h.stockBadge }}</span>
@@ -106,7 +106,7 @@
               class="absolute bottom-4 left-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md p-space-sm rounded-lg flex items-center justify-between text-on-surface"
             >
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+                <div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
                   <span class="material-symbols-outlined text-[24px]"> {{ h.callout!.icon }} </span>
                 </div>
                 <div>

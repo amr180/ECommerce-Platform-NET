@@ -3,7 +3,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Cart, PaymentMethodCode } from '@core/models';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
 
-const FIELD = 'h-10 w-full px-space-sm rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-1 focus:ring-primary';
+const FIELD = 'h-10 w-full px-space-sm rounded-2xl bg-surface-container-low text-on-surface focus:outline-none focus:ring-1 focus:ring-primary';
 const META: Record<PaymentMethodCode, { label: string; icon: string }> = {
   card: { label: 'Card', icon: 'credit_card' },
   apple_pay: { label: 'Apple Pay', icon: 'phone_iphone' },
@@ -17,15 +17,15 @@ const META: Record<PaymentMethodCode, { label: string; icon: string }> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+    <div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md">
       <div class="flex flex-wrap items-center justify-between gap-space-xs">
         <h2 class="font-title-md text-title-md font-bold text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[22px]">credit_card</span> Payment Method</h2>
         <span class="flex items-center gap-1 font-label-code text-label-code text-secondary"><span class="material-symbols-outlined text-[16px]">verified_user</span> PCI-DSS Level 1 Compliant</span>
       </div>
 
-      <div class="grid grid-flow-col auto-cols-fr gap-1 p-1 rounded-lg bg-surface-container-low overflow-x-auto" role="tablist">
+      <div class="grid grid-flow-col auto-cols-fr gap-1 p-1 rounded-2xl bg-surface-container-low overflow-x-auto" role="tablist">
         @for (m of methods(); track m.code) {
-          <button type="button" role="tab" class="h-9 px-space-sm rounded-lg font-body-md flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors" [class]="m.code === method() ? 'bg-primary text-on-primary' : 'text-on-surface hover:bg-surface-container'" (click)="methodChange.emit(m.code)">
+          <button type="button" role="tab" class="h-9 px-space-sm rounded-2xl font-body-md flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors" [class]="m.code === method() ? 'bg-primary text-on-primary' : 'text-on-surface hover:bg-surface-container'" (click)="methodChange.emit(m.code)">
             <span class="material-symbols-outlined text-[18px]">{{ m.icon }}</span> {{ m.label }}
           </button>
         }
@@ -51,24 +51,24 @@ const META: Record<PaymentMethodCode, { label: string; icon: string }> = {
           </form>
         }
         @case ('apple_pay') {
-          <div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+          <div class="p-space-md rounded-2xl bg-surface-container-low flex items-start gap-space-sm">
             <span class="material-symbols-outlined text-[28px] text-primary">phone_iphone</span>
             <div><div class="font-title-md text-body-md font-bold text-primary">Fast Apple Pay Checkout</div><div class="font-body-sm text-on-surface-variant">Authorize instantly with Touch ID or Face ID using your default Wallet card.</div></div>
           </div>
         }
         @case ('paypal') {
-          <div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+          <div class="p-space-md rounded-2xl bg-surface-container-low flex items-start gap-space-sm">
             <span class="material-symbols-outlined text-[28px] text-primary">account_balance_wallet</span>
             <div><div class="font-title-md text-body-md font-bold text-primary">Connect PayPal Account</div><div class="font-body-sm text-on-surface-variant">You will be securely redirected to PayPal to authorize the payment of {{ cart().total | money }}.</div></div>
           </div>
         }
         @case ('klarna') {
-          <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+          <div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col gap-space-sm">
             @if (cart().installments; as i) {
               <div class="flex items-center justify-between"><span class="font-title-md text-body-md font-bold text-primary">Pay in {{ i.count }} interest-free installments</span><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-code text-[10px] font-bold">{{ i.apr }}</span></div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
                 @for (s of i.schedule; track s.label) {
-                  <div class="rounded-lg bg-surface-container-lowest p-space-sm text-center"><div class="font-label-code text-[10px] text-on-surface-variant uppercase">{{ s.label }}</div><div class="font-tabular-data font-bold text-primary">{{ s.amount | money }}</div></div>
+                  <div class="rounded-xl bg-surface-container-lowest p-space-sm text-center"><div class="font-label-code text-[10px] text-on-surface-variant uppercase">{{ s.label }}</div><div class="font-tabular-data font-bold text-primary">{{ s.amount | money }}</div></div>
                 }
               </div>
             } @else {

@@ -11,7 +11,7 @@ import { EmptyStateComponent } from '@shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
       <div class="px-space-md py-space-sm bg-surface-container-low flex flex-wrap items-center justify-between gap-space-xs">
         <div class="flex items-center gap-space-xs">
           <span class="material-symbols-outlined text-primary text-[22px]">shopping_bag</span>
