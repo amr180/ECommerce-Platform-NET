@@ -15,7 +15,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261203204405_updatecategoryId";
+    public override string LastMigrationId => "20261205170722_AddDescriptioAndNote";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -34,13 +34,44 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id_Category);
 
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Note")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id_Category");
 
                 b.ToTable("Categories");
+
+                b.HasData(
+                    new
+                    {
+                        Id_Category = 1,
+                        Description = "",
+                        Name = "Electronics",
+                        Note = ""
+                    },
+                    new
+                    {
+                        Id_Category = 2,
+                        Description = "",
+                        Name = "Clothing",
+                        Note = ""
+                    },
+                    new
+                    {
+                        Id_Category = 3,
+                        Description = "",
+                        Name = "Books",
+                        Note = ""
+                    });
             });
 #pragma warning restore 612, 618
     }

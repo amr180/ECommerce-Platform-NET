@@ -7,5 +7,7 @@ namespace ECommerce_Platform_NET.Models
         [Key]
         public int Id_Category { get; set; }
         public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string Note { get; set; } = string.Empty;
     }
 }
