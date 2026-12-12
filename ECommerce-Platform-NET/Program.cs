@@ -19,7 +19,7 @@ namespace ECommerce_Platform_NET
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler("/Category/Error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
@@ -33,7 +33,7 @@ namespace ECommerce_Platform_NET
             app.MapControllerRoute(
                 //the defualt page 
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Category}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
