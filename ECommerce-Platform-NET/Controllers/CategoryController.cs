@@ -1,6 +1,7 @@
 ﻿using ECommerce_Platform_NET.Data;
 using ECommerce_Platform_NET.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace ECommerce_Platform_NET.Controllers
 {
@@ -25,9 +26,47 @@ namespace ECommerce_Platform_NET.Controllers
         [ActionName("Create")]
         public IActionResult CreatePost(Category category)
         {
-            _context.Categories.Add(category);
-            _context.SaveChanges();
-            return RedirectToAction("Index");
+            if (!String.IsNullOrEmpty(category.Name) && _context.Categories.Any(c => c.Name.ToLower() == category.Name.ToLower()))
+            {
+                ModelState.AddModelError("", "The Name is aready exists ");
+            }
+            if (ModelState.IsValid)
+            {
+                _context.Categories.Add(category);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View("Create", category);
+        }
+        public IActionResult Update(int? id)
+        {
+            if(id==null || id ==0)
+            {
+                return NotFound();
+            }
+            var category = _context.Categories.Find(id);
+            if (category == null)
+            {
+                return NotFound();
+            }
+            return View(category);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken] //the [ValidateAntiForgeryToken] attribute is used to prevent Cross-Site Request Forgery (CSRF) attacks. It ensures that the form submission is coming from the same site and not from a malicious source.
+        [ActionName("Update")]
+        public IActionResult UpdatePost(Category category)
+        {
+            if (!String.IsNullOrEmpty(category.Name) && _context.Categories.Any(c => c.Name.ToLower() == category.Name.ToLower()))
+            {
+                ModelState.AddModelError("", "The Name is aready exists ");
+            }
+            if (ModelState.IsValid)
+            {
+                _context.Categories.Add(category);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View("Create", category);
         }
     }
 }

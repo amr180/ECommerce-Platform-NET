@@ -15,7 +15,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218122003_addDisplayOrder";
+    public override string LastMigrationId => "20261218231303_updateOrderDisplay";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -38,13 +38,13 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("DisplayOrder")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                b.Property<int>("DisplayOrder")
+                    .HasColumnType("int");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
                 b.Property<string>("Note")
                     .IsRequired()
@@ -59,7 +59,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     {
                         Id_Category = 1,
                         Description = "",
-                        DisplayOrder = "",
+                        DisplayOrder = 0,
                         Name = "Electronics",
                         Note = ""
                     },
@@ -67,7 +67,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     {
                         Id_Category = 2,
                         Description = "",
-                        DisplayOrder = "",
+                        DisplayOrder = 0,
                         Name = "Clothing",
                         Note = ""
                     },
@@ -75,7 +75,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     {
                         Id_Category = 3,
                         Description = "",
-                        DisplayOrder = "",
+                        DisplayOrder = 0,
                         Name = "Books",
                         Note = ""
                     });
