@@ -15,7 +15,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205170722_AddDescriptioAndNote";
+    public override string LastMigrationId => "20261218122003_addDisplayOrder";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -38,6 +38,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<string>("DisplayOrder")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -55,6 +59,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     {
                         Id_Category = 1,
                         Description = "",
+                        DisplayOrder = "",
                         Name = "Electronics",
                         Note = ""
                     },
@@ -62,6 +67,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     {
                         Id_Category = 2,
                         Description = "",
+                        DisplayOrder = "",
                         Name = "Clothing",
                         Note = ""
                     },
@@ -69,6 +75,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     {
                         Id_Category = 3,
                         Description = "",
+                        DisplayOrder = "",
                         Name = "Books",
                         Note = ""
                     });
