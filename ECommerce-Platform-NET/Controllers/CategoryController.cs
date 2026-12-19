@@ -34,6 +34,7 @@ namespace ECommerce_Platform_NET.Controllers
             {
                 _context.Categories.Add(category);
                 _context.SaveChanges();
+                TempData["success"] = "Category created successfully";
                 return RedirectToAction("Index");
             }
             return View("Create", category);
@@ -65,6 +66,7 @@ namespace ECommerce_Platform_NET.Controllers
             {
                 _context.Categories.Update(category);
                 _context.SaveChanges();
+                TempData["success"] = "Category updated successfully";
                 return RedirectToAction("Index");
             }
             return View("Update", category);
@@ -94,7 +96,8 @@ namespace ECommerce_Platform_NET.Controllers
             }
                 _context.Categories.Remove(category);
                 _context.SaveChanges();
-                return RedirectToAction("Index");
+            TempData["success"] = "Category deleted successfully";S
+            return RedirectToAction("Index");
         }
     }
 }
