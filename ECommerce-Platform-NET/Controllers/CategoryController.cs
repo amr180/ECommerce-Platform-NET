@@ -56,17 +56,17 @@ namespace ECommerce_Platform_NET.Controllers
         [ActionName("Update")]
         public IActionResult UpdatePost(Category category)
         {
-            if (!String.IsNullOrEmpty(category.Name) && _context.Categories.Any(c => c.Name.ToLower() == category.Name.ToLower()))
+            if (!String.IsNullOrEmpty(category.Name) && _context.Categories.Any(c => c.Name.ToLower() == category.Name.ToLower()&& c.Id != category.Id))
             {
                 ModelState.AddModelError("", "The Name is aready exists ");
             }
             if (ModelState.IsValid)
             {
-                _context.Categories.Add(category);
+                _context.Categories.Update(category);
                 _context.SaveChanges();
                 return RedirectToAction("Index");
             }
-            return View("Create", category);
+            return View("Update", category);
         }
     }
 }
