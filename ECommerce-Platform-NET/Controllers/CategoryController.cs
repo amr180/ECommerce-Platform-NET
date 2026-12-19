@@ -96,7 +96,7 @@ namespace ECommerce_Platform_NET.Controllers
             }
                 _context.Categories.Remove(category);
                 _context.SaveChanges();
-            TempData["success"] = "Category deleted successfully";S
+            TempData["success"] = "Category deleted successfully";
             return RedirectToAction("Index");
         }
     }
