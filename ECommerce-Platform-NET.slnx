@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="ECommerce-Platform-NET.Business/ECommerce-Platform-NET.Business.csproj" Id="fb490586-3cc0-4dba-b03f-906fc58a96fc" />
+  <Project Path="ECommerce-Platform-NET.DataAccess/ECommerce-Platform-NET.DataAccess.csproj" Id="c1ed941f-ddc5-40c7-9fa2-52a70714d847" />
+  <Project Path="ECommerce-Platform-NET.Models/ECommerce-Platform-NET.Models.csproj" Id="3d6d0c23-e558-4e06-a575-ca4f612327a6" />
+  <Project Path="ECommerce-Platform-NET.Utility/ECommerce-Platform-NET.Utility.csproj" Id="0fdccaab-da08-463b-8c9c-60c849454bd0" />
   <Project Path="ECommerce-Platform-NET/ECommerce-Platform-NET.csproj" />
 </Solution>
