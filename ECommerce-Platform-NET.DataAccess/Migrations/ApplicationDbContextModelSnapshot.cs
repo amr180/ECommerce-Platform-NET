@@ -3,19 +3,21 @@ using ECommerce_Platform_NET.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ECommerce_Platform_NET.Migrations;
+namespace ECommerce_Platform_NET.DataAccess.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261218224635_addValidation")]
-partial class _20261218224635_addValidation
+partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 {
-    /// <inheritdoc />
-    protected override void BuildTargetModel(ModelBuilder modelBuilder)
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261219220930_updatedata";
+
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
@@ -36,9 +38,8 @@ partial class _20261218224635_addValidation
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("DisplayOrder")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                b.Property<int>("DisplayOrder")
+                    .HasColumnType("int");
 
                 b.Property<string>("Name")
                     .IsRequired()
@@ -58,7 +59,7 @@ partial class _20261218224635_addValidation
                     {
                         Id_Category = 1,
                         Description = "",
-                        DisplayOrder = "",
+                        DisplayOrder = 0,
                         Name = "Electronics",
                         Note = ""
                     },
@@ -66,7 +67,7 @@ partial class _20261218224635_addValidation
                     {
                         Id_Category = 2,
                         Description = "",
-                        DisplayOrder = "",
+                        DisplayOrder = 0,
                         Name = "Clothing",
                         Note = ""
                     },
@@ -74,7 +75,7 @@ partial class _20261218224635_addValidation
                     {
                         Id_Category = 3,
                         Description = "",
-                        DisplayOrder = "",
+                        DisplayOrder = 0,
                         Name = "Books",
                         Note = ""
                     });

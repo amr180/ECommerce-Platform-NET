@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace ECommerce_Platform_NET.Migrations;
+namespace ECommerce_Platform_NET.DataAccess.Migrations;
 
 /// <inheritdoc />
 public partial class _20261205170722_AddDescriptioAndNote : Migration

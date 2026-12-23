@@ -8,11 +8,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ECommerce_Platform_NET.Migrations;
+namespace ECommerce_Platform_NET.DataAccess.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261205170722_AddDescriptioAndNote")]
-partial class _20261205170722_AddDescriptioAndNote
+[Migration("20261218122003_addDisplayOrder")]
+partial class _20261218122003_addDisplayOrder
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -36,6 +36,10 @@ partial class _20261205170722_AddDescriptioAndNote
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<string>("DisplayOrder")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -53,6 +57,7 @@ partial class _20261205170722_AddDescriptioAndNote
                     {
                         Id_Category = 1,
                         Description = "",
+                        DisplayOrder = "",
                         Name = "Electronics",
                         Note = ""
                     },
@@ -60,6 +65,7 @@ partial class _20261205170722_AddDescriptioAndNote
                     {
                         Id_Category = 2,
                         Description = "",
+                        DisplayOrder = "",
                         Name = "Clothing",
                         Note = ""
                     },
@@ -67,6 +73,7 @@ partial class _20261205170722_AddDescriptioAndNote
                     {
                         Id_Category = 3,
                         Description = "",
+                        DisplayOrder = "",
                         Name = "Books",
                         Note = ""
                     });
