@@ -1,10 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>ECommerce_Platform_NET.Business</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ECommerce-Platform-NET.DataAccess\ECommerce-Platform-NET.DataAccess.csproj" />
+    <ProjectReference Include="..\ECommerce-Platform-NET.Models\ECommerce-Platform-NET.Models.csproj" />
+    <ProjectReference Include="..\ECommerce-Platform-NET.Utility\ECommerce-Platform-NET.Utility.csproj" />
+  </ItemGroup>
 
 </Project>

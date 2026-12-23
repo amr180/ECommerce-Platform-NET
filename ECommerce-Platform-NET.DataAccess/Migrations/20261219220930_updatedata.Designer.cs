@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ECommerce_Platform_NET.Migrations;
+namespace ECommerce_Platform_NET.DataAccess.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
 [Migration("20261219220930_updatedata")]

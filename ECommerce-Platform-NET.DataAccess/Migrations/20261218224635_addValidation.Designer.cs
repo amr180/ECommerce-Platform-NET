@@ -8,11 +8,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ECommerce_Platform_NET.Migrations;
+namespace ECommerce_Platform_NET.DataAccess.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261218122003_addDisplayOrder")]
-partial class _20261218122003_addDisplayOrder
+[Migration("20261218224635_addValidation")]
+partial class _20261218224635_addValidation
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -42,7 +42,8 @@ partial class _20261218122003_addDisplayOrder
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
                 b.Property<string>("Note")
                     .IsRequired()

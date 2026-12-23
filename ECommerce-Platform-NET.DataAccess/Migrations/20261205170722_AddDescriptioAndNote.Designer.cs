@@ -8,11 +8,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ECommerce_Platform_NET.Migrations;
+namespace ECommerce_Platform_NET.DataAccess.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261218231303_updateOrderDisplay")]
-partial class _20261218231303_updateOrderDisplay
+[Migration("20261205170722_AddDescriptioAndNote")]
+partial class _20261205170722_AddDescriptioAndNote
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -36,13 +36,9 @@ partial class _20261218231303_updateOrderDisplay
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("DisplayOrder")
-                    .HasColumnType("int");
-
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Note")
                     .IsRequired()
@@ -57,7 +53,6 @@ partial class _20261218231303_updateOrderDisplay
                     {
                         Id_Category = 1,
                         Description = "",
-                        DisplayOrder = 0,
                         Name = "Electronics",
                         Note = ""
                     },
@@ -65,7 +60,6 @@ partial class _20261218231303_updateOrderDisplay
                     {
                         Id_Category = 2,
                         Description = "",
-                        DisplayOrder = 0,
                         Name = "Clothing",
                         Note = ""
                     },
@@ -73,7 +67,6 @@ partial class _20261218231303_updateOrderDisplay
                     {
                         Id_Category = 3,
                         Description = "",
-                        DisplayOrder = 0,
                         Name = "Books",
                         Note = ""
                     });
