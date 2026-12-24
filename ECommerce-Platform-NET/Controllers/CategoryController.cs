@@ -1,4 +1,5 @@
-﻿using ECommerce_Platform_NET.Data;
+﻿using ECommerce_Platform_NET.Business.Services.IServices;
+using ECommerce_Platform_NET.Data;
 using ECommerce_Platform_NET.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
@@ -7,14 +8,14 @@ namespace ECommerce_Platform_NET.Controllers
 {
     public class CategoryController : Controller
     {
-        private readonly ApplicationDbContext _context;
-        public CategoryController(ApplicationDbContext context)
+        private readonly ICategoryService _categoryService;
+        public CategoryController(ICategoryService categoryService)
         {
-            _context = context;
+            _categoryService = categoryService;
         }
         public IActionResult Index()
         {
-            var categories = _context.Categories.ToList();
+            var categories = _categoryService.GetAllCategoriesAsync();
             return View("Index", categories);
         }
         public IActionResult Create()

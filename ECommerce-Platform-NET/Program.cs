@@ -1,6 +1,8 @@
 using ECommerce_Platform_NET.Data;
 using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
+using ECommerce_Platform_NET.Business.Services.IServices;
+using ECommerce_Platform_NET.Business.Services;
 namespace ECommerce_Platform_NET
 {
     public class Program
@@ -14,7 +16,9 @@ namespace ECommerce_Platform_NET
             builder.Services.AddDbContext<ApplicationDbContext>(options => {
                 options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings:DefaultConnection").Value);
                 });
+            builder.Services.AddScoped<ICategoryService,CategoryService>();
             var app = builder.Build();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

@@ -12,5 +12,6 @@ namespace ECommerce_Platform_NET.Business.Services.IServices
         Task CreateCategoryAsync(Category category);
         Task UpdateCategoryAsync(Category category);
         Task DeleteCategoryAsync(int id);
+        Task <bool> IsCategoryNameUniqueAsync(string name, int? id = null);
     }
 }
